@@ -1,0 +1,2 @@
+nodes,edges,density,avg_degree,max_degree,min_degree,is_weakly_connected,n_weakly_connected_components,giant_component_size,isolated_countries,reciprocity,self_loop_count
+68,316,0.0694,9.29,50,1,False,3,66,DZ;SL,0.1835,23

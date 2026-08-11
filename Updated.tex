@@ -1,0 +1,1726 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	urlcolor=blue,
+	citecolor=blue
+}
+\renewcommand{\bibname}{REFERENCES}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup[figure]{labelfont=bf, labelsep=colon, font=small}
+\captionsetup[table]{labelfont=bf, labelsep=colon, font=small}
+\usepackage{subcaption}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{natbib}
+\bibliographystyle{plainnat}
+\usepackage{appendix}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{lscape}
+\usepackage{rotating}
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{afterpage}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{chngcntr}
+\usepackage{times}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage{longtable}
+
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+
+\geometry{
+	a4paper,
+	left=2.5cm,
+	right=2.5cm,
+	top=2.5cm,
+	bottom=2.5cm
+}
+
+\onehalfspacing
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[C]{\thepage}
+	\renewcommand{\headrulewidth}{0pt}
+	\renewcommand{\footrulewidth}{0pt}
+}
+
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+\renewcommand{\cftsecdotsep}{\cftdotsep}
+\renewcommand{\cftsubsecdotsep}{\cftdotsep}
+
+\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+\titleformat{\section}
+{\normalfont\normalsize\bfseries}
+{\thesection}
+{1em}
+{}
+
+\titleformat{\subsection}
+{\normalfont\normalsize\bfseries}
+{\thesubsection}
+{1em}
+{}
+
+\titleformat{\subsubsection}
+{\normalfont\normalsize\itshape}
+{\thesubsubsection}
+{1em}
+{}
+
+\titleformat{name=\chapter,numberless}[display]
+{\normalfont\normalsize\bfseries\centering}
+{}
+{0pt}
+{\large\bfseries\centering}
+
+\titlespacing*{\chapter}{0pt}{-40pt}{20pt}
+
+\titleformat{\chapter}[display]
+{\normalfont\normalsize\bfseries\centering}
+{\MakeUppercase{\chaptertitlename}\ \thechapter}
+{12pt}
+{\normalsize\bfseries\centering}
+
+\renewcommand{\bibname}{\normalsize\bfseries REFERENCES}
+
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\counterwithin{equation}{section}
+
+\begin{document}
+	
+	\pagenumbering{roman}
+	\setcounter{page}{1}
+	
+	\begin{titlepage}
+		\begin{center}
+			\begin{figure}
+				\centering
+				\includegraphics[width=0.25\linewidth]{Mzuni-logo-NEW.png}
+			\end{figure}
+			
+			\textbf{MAPPING OBSERVED INTERNATIONAL PLASTIC BOTTLE WASTE FLOWS: A NETWORK ANALYSIS OF MANUFACTURER TO DISPOSAL PATHWAYS}
+			
+			\vspace{1cm}
+			\textbf{BY}\\
+			\vspace{0.8cm}
+			\textbf{EMMANUEL M. ZUTHA}\\
+			\textbf{(BSMAT3021)}
+			
+			\vspace{4cm}
+			A dissertation submitted to the Department of Mathematics and Statistics, Faculty of Science, Technology and Innovation, in partial fulfilment of the requirements for the award of the degree of Bachelor of Science in Mathematical Sciences (Honours)
+			
+			\vspace{3cm}
+			\textbf{MZUZU UNIVERSITY}\\
+			
+			\vspace{2cm}
+			\textbf{JULY, 2026}
+		\end{center}
+	\end{titlepage}
+	
+	\newpage
+	\thispagestyle{empty}
+	\begin{center}
+		\textbf{DECLARATION}
+	\end{center}
+	\vspace{1cm}
+	I, \makebox[10cm]{\dotfill}, hereby declare that this dissertation is my own original work which has not been submitted to any other institution for similar purposes. Where other people's work has been used, acknowledgments have been made.
+	
+	\vspace{6cm}
+	\begin{center}
+		\rule{6cm}{0.4pt}\\
+		\textbf{Signature}\\
+		\vspace{7cm}
+		\rule{6cm}{0.4pt}\\
+		\textbf{Date}
+	\end{center}
+	
+	\newpage
+	\thispagestyle{empty}
+	\begin{center}
+		\textbf{CERTIFICATE OF APPROVAL}
+	\end{center}
+	\vspace{1cm}
+	The undersigned certifies that this dissertation represents the student's own work and effort and has been submitted with my approval.
+	
+	\vspace{1.5cm}
+	\begin{flushleft}
+		Signature: \rule{5cm}{0.4pt} \hspace{1cm} Date: \rule{5cm}{0.4pt}\\
+		Dr. Augustine Musukwa, Ph.D. (Senior Lecturer)\\
+		\textbf{Supervisor}
+	\end{flushleft}
+	
+	\newpage
+	\thispagestyle{empty}
+	\begin{center}
+		\textbf{DEDICATION}
+	\end{center}
+	\vspace{1cm}
+	To my family, whose unwavering support made this journey possible. To the people of Malawi, may this work contribute to a cleaner, healthier environment for generations to come.
+	
+	\newpage
+	\thispagestyle{empty}
+	\begin{center}
+		\textbf{ACKNOWLEDGEMENTS}
+	\end{center}
+	\vspace{1cm}
+	I wish to express my sincere gratitude to my supervisor, Dr. Augustine Musukwa, for his invaluable guidance, patience, and encouragement throughout this research. His expertise in mathematical modelling and network analysis has been instrumental in shaping this work.
+	
+	Special thanks to the Department of Mathematics and Statistics at Mzuzu University for providing the academic environment and resources necessary for this research. I am also grateful to Wastebase.org and Unwaste.io Ltd for making their dataset publicly available on Kaggle, enabling this analysis.
+	
+	I acknowledge the financial support from my family, without which this education would not have been possible. Finally, I thank my colleagues and friends who provided moral support and encouragement during the challenging moments of this research.
+	
+	\newpage
+	\chapter*{\normalsize ABSTRACT}
+	\addcontentsline{toc}{chapter}{\normalsize ABSTRACT}
+	
+	\noindent Global plastic production exceeds 400 million tonnes annually, while less than 10\% of plastic waste is recycled. Understanding where plastic bottles are manufactured and where they are ultimately discarded is important for informing waste management and environmental policy. This study applies network analysis to examine observed manufacturer-to-disposal pathways using secondary data from Wastebase.org collected between 2021 and 2025. The raw dataset comprised 112,223 scan records; after data cleaning, 112,128 valid records remained, representing approximately 11.3 million bottles (296 tonnes). A directed, weighted network of 68 countries connected by 316 observed manufacturer-to-scan country pathways was constructed and analysed using graph-theoretic centrality measures---including a novel reinterpretation of betweenness centrality as \emph{sink diversity}---together with Louvain community detection, gravity-model regression, temporal network analysis, and link prediction. Mozambique, the United States, and Tanzania recorded the largest weighted out-degrees, while Mozambique, Tanzania, and Malawi recorded the largest weighted in-degrees. Malawi recorded the third-largest number of scanned bottles originating from foreign manufacturers, with 44.5\% of bottles manufactured domestically, followed by Tanzania (19.6\%) and the United States (13.6\%). A gravity-model regression using GDP levels averaged over 2021--2024 and HC3 robust standard errors indicates that exporter GDP, importer GDP, and shared borders are significantly associated with observed bottle-flow volumes, whereas geographic distance is not. Louvain community detection identified eight network communities, and the network contained three weakly connected components, with Algeria and Sierra Leone forming isolated domestic-only components. Temporal analysis showed substantial growth in observed bottle flows and network complexity between 2021 and 2024. Link prediction identified the Kenya$\rightarrow$Malawi pathway as the highest-ranked unobserved connection. These findings provide quantitative evidence to support discussions on plastic pollution management, the Basel Convention, Extended Producer Responsibility policies, and progress towards Sustainable Development Goals 12 and 14.
+	
+	\vspace{1cm} \noindent \textbf{Keywords:} \textit{Plastic bottle waste, Network analysis, Graph theory, Sink diversity, Gravity model, Link prediction, Community detection.}
+	
+	\newpage
+	\renewcommand{\contentsname}{\normalsize TABLE OF CONTENTS}
+	\tableofcontents
+	
+	\newpage
+	\chapter*{\normalsize LIST OF TABLES}
+	
+	\hyperref[tab:summary]{Table 1: Summary of Wastebase Dataset (2021--2025)\dotfill 17}\\
+	\hyperref[tab:network_summary]{Table 2: Global Network Summary Statistics \dotfill 17}\\
+	\hyperref[tab:exporters]{Table 3: Top 10 Exporting Countries (Manufacturers) \dotfill 18}\\
+	\hyperref[tab:importers]{Table 4: Top 10 Importing Countries (Waste Destinations) \dotfill 18}\\
+	\hyperref[tab:betweenness]{Table 5: Top 10 Countries by Betweenness Centrality (Sink Diversity)\dotfill 19}\\
+	\hyperref[tab:pagerank]{Table 6: Top 10 Countries by PageRank\dotfill 19}\\
+	\hyperref[tab:communities]{Table 7: Communities Detected in the Plastic Waste Network\dotfill 19}\\
+	\hyperref[tab:temporal]{Table 8: Temporal Evolution of the Plastic Waste Network (2021--2025)\dotfill 21}\\
+	\hyperref[tab:malawi_imports]{Table 9: Sources of Plastic Waste Imported to Malawi\dotfill 21}\\
+	\hyperref[tab:malawi_exports]{Table 10: Destinations of Plastic Waste Exported from Malawi\dotfill 22}\\
+	\hyperref[tab:gravity]{Table 11: Gravity Model Regression Results (OLS, HC3 Robust SE)\dotfill 23}\\
+	\hyperref[tab:predictions]{Table 12: Top 20 Predicted New Waste Pathways\dotfill 24}\\
+	\hyperref[tab:new_flows_2025]{Table 13: New Waste Pathways Observed in 2025\dotfill 25}\\
+	\hyperref[tab:adj_rand]{Table 14: Adjusted Rand Index for Community Stability (2021 vs. 2024)\dotfill 26}
+	
+	\newpage
+	\chapter*{\normalsize LIST OF FIGURES}
+	\noindent
+	\hangindent=1.8cm
+	\hangafter=1
+	\hyperref[fig:communities]{Figure 1: Observed international plastic bottle waste network with Louvain communities coloured. Node size is proportional to total waste volume (exports plus imports)\dotfill 20}
+	
+	\hyperref[fig:malawi_imports]{Figure 2: Sources of plastic waste imported to Malawi, 2021--2025\dotfill 22}
+	
+	\hyperref[fig:residuals_fitted]{Figure 3: Gravity model diagnostic --- residuals versus fitted values\dotfill 23}
+	
+	\hyperref[fig:qq]{Figure 4: Gravity model diagnostic --- normal quantile--quantile plot of standardized residuals\dotfill 24}
+	
+	\hyperref[fig:predictions]{Figure 5: Observed waste flows (blue, solid) versus the top 15 predicted new pathways (red, dashed)\dotfill 25}
+	
+	\newpage
+	\chapter*{\normalsize LIST OF APPENDICES}
+	\addcontentsline{toc}{chapter}{LIST OF APPENDICES}
+	\vspace{1cm}
+	\begin{description}
+		\item[APPENDIX A:] Supplementary Tables and Figures \dotfill \pageref{appendixA}
+		\item[APPENDIX B:] Python Code for Network Analysis \dotfill \pageref{appendixB}
+		\item[APPENDIX C:] Gravity Model Regression Outputs and Diagnostics \dotfill \pageref{appendixC}
+		\item[APPENDIX D:] Link Prediction Detailed Results \dotfill \pageref{appendixD}
+	\end{description}
+	
+	\newpage
+	\chapter*{\normalsize LIST OF ABBREVIATIONS AND ACRONYMS}
+	\addcontentsline{toc}{chapter}{LIST OF ABBREVIATIONS AND ACRONYMS}
+	\begin{tabular}{p{3cm}p{12cm}}
+		AI & Artificial Intelligence\\
+		AUC & Area Under the Curve\\
+		CN & Common Neighbors\\
+		DRC & Democratic Republic of Congo\\
+		EAC & East African Community\\
+		EPR & Extended Producer Responsibility\\
+		GDP & Gross Domestic Product\\
+		GPWTN & Global Plastic Waste Trade Network\\
+		GRA & Grey Relational Analysis\\
+		GRC & Grey Relation Correlation\\
+		HC3 & Heteroscedasticity-Consistent (robust) standard errors, variant 3\\
+		HS-code & Harmonized System code\\
+		IMF & International Monetary Fund\\
+		INC & Intergovernmental Negotiating Committee\\
+		ISM & Interpretive Structural Modelling\\
+		MC-MFA & Markov Chain Material Flow Analysis\\
+		MICMAC & Cross-Impact Matrix Multiplication Applied to Classification\\
+		MWK & Malawian Kwacha\\
+		OECD & Organisation for Economic Co-operation and Development\\
+		OLS & Ordinary Least Squares\\
+		PET & Polyethylene Terephthalate\\
+		POD & Plastic Overshoot Day\\
+		ROC & Receiver Operating Characteristic\\
+		SDG & Sustainable Development Goal\\
+		SUP & Single-Use Plastic\\
+		UK & United Kingdom\\
+		UN & United Nations\\
+		UNCTAD & United Nations Conference on Trade and Development\\
+		UNEP & United Nations Environment Programme\\
+		USA & United States of America\\
+		VIF & Variance Inflation Factor\\
+		WEO & World Economic Outlook (IMF)
+	\end{tabular}
+	
+	\clearpage
+	\pagenumbering{arabic}
+	\setcounter{page}{1}
+	
+	\chapter{INTRODUCTION}
+	
+	\section{Background}
+	
+	Plastic pollution has emerged as one of the most pressing environmental challenges of the twenty-first century. Global plastic production exceeds 400 million tons annually, with a substantial portion dedicated to packaging and beverage bottles \citep{ahmed2023plastic}. According to the United Nations Environment Programme, approximately 9.2 billion tonnes of plastic materials were produced between 1950 and 2017, with 7 billion tonnes ending up in landfills or the natural environment \citep{unep2023plastic}. The Organisation for Economic Co-operation and Development (OECD) confirms that less than 10\% of plastic waste is successfully recycled, highlighting the systemic failure of current waste management approaches \citep{oecd2022global}.
+	
+	The 2025 Plastic Overshoot Day Report by Earth Action reveals that more than one-third of produced plastic is already being mismanaged \citep{statesman2025end}. Plastic Overshoot Day marks the point when global plastic waste generation exceeds the world's capacity to manage it, resulting in environmental pollution. In 2025, this day fell on September 5 globally, with significant variation across countries \citep{statesman2025end}. This indicator underscores the urgency of addressing plastic waste through coordinated international action.
+	
+	A particularly concerning aspect of the plastic crisis is its transboundary nature. Developed countries export substantial quantities of waste to developing regions, exploiting weaker environmental regulations and limited enforcement capacity \citep{houssini2025complexities, liu2022evolution}. This practice creates environmental injustices and places disproportionate burdens on vulnerable communities in Sub-Saharan Africa and Southeast Asia \citep{manzi2025plastic}. The Basel Convention amendments of 2019 attempted to regulate this trade by requiring prior informed consent for hazardous waste shipments, but enforcement remains challenging \citep{wen2021china}.
+	
+	The 2017--2018 Chinese import ban on plastic waste marked a pivotal shift in global waste trade dynamics. For decades, China had been the world's primary importer of plastic waste, processing materials from high-income countries \citep{demir2025plastic}. Following the ban, waste flows were redirected to new destinations, raising concerns about the creation of ``waste havens'' in other parts of the world \citep{demir2025plastic, liu2025identification}. Turkey emerged as a major importer, with significant economic and environmental consequences for domestic waste generators \citep{demir2025plastic}.
+	
+	In Africa, the situation is particularly severe. The continent accounts for less than 1\% of global single-use plastic production but has become a major destination for plastic waste imports \citep{manzi2025plastic}. From 1990 to 2017, Africa imported a cumulative total of 86.14 million metric tons of primary polymers and 31.5 million metric tons of manufactured plastic products \citep{manzi2025plastic}. Projections suggest plastic waste could reach 116 million tons per year by 2060 across the continent, driven by rapid urbanization, population growth, and rising consumption \citep{pacini2021network}.
+	
+	Countries in the East African Community (EAC) face acute challenges from plastic waste entering marine environments. The EAC comprises seven partner states: Burundi, the Democratic Republic of Congo, Kenya, Rwanda, South Sudan, Tanzania, and Uganda \citep{manzi2025plastic}. Despite policy efforts and bans on single-use plastics in some member states, inadequate waste management and limited recycling initiatives hinder effective plastic waste reduction \citep{manzi2025plastic}. Rivers such as the Nile, which flows through South Sudan from Uganda, are among the top five rivers carrying 90\% of plastic waste into the world's oceans, contributing an estimated 84,792 tons annually \citep{manzi2025plastic}.
+	
+	In Malawi and neighbouring EAC countries, informal waste collection and limited recycling infrastructure increase vulnerability to imported plastic bottle waste. The informal sector plays a crucial role in waste management but operates without adequate support or regulation \citep{aragaw2025plastic}. This situation is compounded by weak enforcement of environmental regulations and limited technical capacity for monitoring waste flows.
+	
+	Datasets from projects like Wastebase.org provide novel opportunities for tracking plastic waste through citizen science. Wastebase is operated by Unwaste.io Ltd, a UK social enterprise, and publishes its data on Kaggle for public access \citep{wastebase2025}. Volunteers and Data Partners use a mobile application to scan barcodes of discarded plastic bottles, capturing manufacturer country, scan country, brand, weight and count. This approach generates observational evidence on waste disposal locations, complementing traditional customs-based trade statistics. This study focuses on observed flows captured through citizen science, recognizing that the Wastebase dataset represents voluntary scanning activities rather than comprehensive global waste tracking.
+	
+	Recent research by Taylor et al. (2026) demonstrates the value of citizen science data for understanding plastic litter patterns. Using data from Ocean Conservancy's International Coastal Cleanup alongside UN Comtrade data, they found that a 10\% increase in plastic waste imports is associated with a 0.6\% increase in littered plastic collected, with effects concentrated in countries with higher rates of waste mismanagement \cite{taylor2026plastic}.
+	
+	Network analysis provides a mathematical framework for understanding these complex waste flows. Based on graph theory, network analysis has been successfully applied to study trade networks, disease transmission, and information flow \citep{wang2020structure, liu2022evolution}. Its application to waste flows remains relatively novel but offers powerful insights into the structure and evolution of global waste trade \citep{shi2023tracing}. By modeling countries as nodes and waste shipments as edges, network analysis can identify critical hubs, vulnerable sinks, and emerging pathways.
+	
+	\section{Problem Statement}
+	
+	Notwithstanding heightened international scrutiny and policy initiatives, such as the Basel Convention amendments, there persists a profound deficit in the systematic tracking and quantification of plastic bottle waste pathways from production origins to end-of-life destinations. This opacity not only perpetuates inefficient resource allocation in waste management but also amplifies environmental degradation, including the proliferation of microplastics that infiltrate food chains and human physiology, leading to potential health epidemics \citep{manzi2025plastic}. In developing regions like Africa, where waste infrastructure is often rudimentary and informal sectors dominate, these unmonitored flows result in disproportionate pollution burdens, economic losses estimated in billions, and heightened vulnerability to climate-induced exacerbations \citep{zhang2025hidden, shomuyiwa2023plastic}. The absence of data-driven models hinders the formulation of evidence-based interventions, allowing harmful transboundary movements to continue unabated and undermining global efforts toward circular economies and sustainable development goals. This research addresses this critical lacuna by leveraging network analysis to illuminate manufacturer-to-waste trajectories, thereby enabling targeted disruptions of inefficient pathways and fostering equitable waste governance.
+	
+	\section{Study Objectives}
+	
+	\subsection{General Objective}
+	
+	The main focus of this study is to construct and analyze a mathematical network model representing global plastic bottle waste flows from manufacturers to waste collection locations, using graph theory and statistical network analysis techniques.
+	
+	\subsection{Specific Objectives}
+	
+	To achieve the general objective, this study pursues the following specific goals:
+	
+	\begin{enumerate}
+		\item To construct a directed, weighted network model of global plastic bottle waste flows (2021--2025) using Wastebase scan data and compute structural properties including degree centrality, betweenness centrality (reinterpreted as sink diversity), clustering coefficients and PageRank to identify critical nodes functioning as hubs or bottlenecks.
+		
+		\item To detect and characterize waste trading communities within the network using the Louvain modularity-based algorithm, revealing regional waste accumulation patterns and their evolution over time.
+		
+		\item To examine temporal changes in network structure from 2021 to 2025 and develop gravity-type regression models to identify factors influencing bilateral waste flow magnitudes, including distance, contiguity, colonial relationships and economic indicators.
+		
+		\item To implement Common Neighbors, Adamic--Adar, Preferential Attachment, and Resource Allocation algorithms to forecast potential future waste pathways and quantify predictive accuracy using precision and recall against held-out 2025 data.
+	\end{enumerate}
+	
+	\section{Study Justification}
+	
+	\subsection{Scientific Contribution}
+	
+	This research advances network theory applications in sustainability by introducing a novel reinterpretation of betweenness centrality as \emph{sink diversity} for directed flow networks---measuring the extent to which a country receives waste from structurally distinct exporter communities. It integrates graph theory, temporal analysis, statistical modeling, and link prediction within a unified mathematical framework \citep{brooks2025complexities}. The study also contributes to emerging literature on waste haven formation following China's import ban \citep{demir2025plastic, liu2025identification}.
+	
+	\subsection{Empirical Contribution}
+	
+	The study provides the first global-scale network analysis of manufacturer-to-disposal waste pathways using scan-verified observational data from Wastebase, complementing existing trade-based studies \citep{li2023unraveling}. By incorporating citizen science data \citep{taylor2026plastic}, it demonstrates the value of unconventional data sources for environmental monitoring.
+	
+	\subsection{Policy Contribution}
+	
+	This research delivers quantitative evidence to support implementation of international agreements including the Basel Convention and Global Plastics Treaty. Recent developments in African regulatory frameworks, including Extended Producer Responsibility schemes in Kenya and Egypt \citep{fpf2025regulatory}, highlight the timeliness of evidence-based policy guidance. Findings will help identify structural leverage points for targeted intervention, benefiting waste-receiving countries by highlighting pollution sources and potentially reducing health risks from microplastics \citep{mutwol2023global}.
+	
+	\subsection{Societal Contribution}
+	
+	By mapping waste flows to vulnerable regions, particularly in Sub-Saharan Africa, this study supports SDG 12 (Responsible Consumption and Production), SDG 14 (Life Below Water), and efforts toward environmental justice. The specific focus on Malawi addresses a critical gap in understanding the country's role in regional waste trade dynamics.
+	
+	\chapter{LITERATURE REVIEW}
+	
+	\section{Global Plastic Waste Trade Networks}
+	
+	The global plastic waste trade has evolved significantly over recent decades, with network analysis providing powerful tools for understanding its structure and dynamics. \cite{wang2020structure} applied complex network analysis to UN Comtrade data and found that the global plastic waste trade network exhibits small-world and scale-free properties with a core-periphery structure. Their analysis identified Asia as the dominant importing region and North America and Europe as major sources, with China serving as the primary global sink until the 2018 import ban.
+	
+	\cite{liu2022evolution} examined the evolution of global plastic waste trade flows from 2000 to 2020, documenting significant shifts following China's import ban. Using complex networks and regression analysis, they found that flows were redirected to Southeast Asian countries, with Malaysia, Vietnam, and Thailand emerging as new major importers. Their predictive models suggested continued diversification of trade sinks through 2030, with increasing flows to South Asia and Africa.
+	
+	Recent research by \cite{liu2025identification} investigated the drivers of global plastic waste trade using Grey Relational Analysis (GRA) and Interpretive Structural Modelling (ISM-MICMAC). Focusing on three representative countries---China (importer-exporter), USA (exporter), and South Africa (potential importer)---they identified 22 trade drivers across economic, social, environmental, and policy dimensions. Their results revealed that environmental taxation and NOx emissions (GRC = 0.84) are the primary drivers for China, while the Environmental Policy Stringency Index (GRC = 0.69) most strongly influences USA trade patterns. For South Africa, environmental taxation of waste and plastic products (GRC = 0.91) emerged as the dominant driver.
+	
+	The pollution haven hypothesis provides theoretical grounding for understanding waste trade dynamics. According to this framework, polluting industries and waste are displaced to jurisdictions with weaker environmental regulations \citep{demir2025plastic}. \cite{demir2025plastic} studied the international effects of China's import ban on plastic waste, showing that the policy led to significant trade diversion with repercussions for countries across the world. Turkey emerged as a major importer of plastic waste from high-income countries, with importers gaining economically from better access to recyclable materials. However, these gains did not outweigh the losses of domestic waste generators displaced by import competition, who became more likely to mismanage waste through open burning, increasing air pollution in affected regions.
+	
+	\cite{taylor2026plastic} examined the relationship between plastic waste imports and coastal litter using citizen science data from Ocean Conservancy's International Coastal Cleanup combined with UN Comtrade data from 2003 to 2022. Their analysis revealed that a 10\% increase in plastic waste imports is associated with a 0.6\% increase in littered plastic collected, with effects concentrated in countries with higher waste mismanagement rates. This study provides empirical evidence linking international waste trade to local environmental outcomes and suggests that post-2018 regulatory policies may have contributed to mitigating plastic pollution.
+	
+	\section{African Context and Challenges}
+	
+	Africa faces unique challenges in managing plastic waste, compounded by limited infrastructure, rapid urbanization, and vulnerability to waste imports. \cite{manzi2025plastic} conducted a comprehensive review of plastic waste in the East African Community, examining status, discharge to oceans, and microplastic contamination in water bodies. Their study revealed that despite policy efforts and bans on single-use plastics in some member states, inadequate waste management and limited recycling initiatives hinder effective plastic waste reduction.
+	
+	The EAC's major water bodies, including Lake Victoria, Lake Tanganyika, and the Indian Ocean, are increasingly contaminated with microplastics \citep{manzi2025plastic}. Rivers act as pathways for plastic waste from land to aquatic ecosystems, with the Nile River---flowing through South Sudan from Uganda---ranked among the top five rivers transporting plastic waste to oceans, contributing an estimated 84,792 tons annually.
+	
+	Plastic waste mismanagement poses significant risks to human health and ecosystems. Traditional plastics contain harmful chemicals that are released into the environment, with up to 190 tons of plastic additives reaching aquatic systems annually \citep{manzi2025plastic}. Microplastics adsorb emerging organic pollutants such as polychlorinated biphenyls and heavy metals, with concentrations up to one million times higher than in surrounding seawater. Over 700 marine species have been reported to consume plastics, leading to bioaccumulation through food chains. Human exposure is substantial, with an estimated 5 grams of plastic ingested weekly \citep{manzi2025plastic}.
+	
+	\cite{dennison2025addressing} explored pyrolysis as a promising waste-to-energy technology for African contexts, with case studies from South Africa and Nigeria illustrating scalability for urban waste management. Their analysis suggests that thermal conversion technologies could address both waste management challenges and energy deficits, though significant technical and financial barriers remain.
+	
+	\cite{yeboaa2025sustainable} reviewed sustainable mitigation strategies in Sub-Saharan Africa, highlighting integration of artificial intelligence and bioremediation to overcome infrastructural deficits. They emphasize the importance of context-appropriate solutions that leverage local knowledge and informal sector participation.
+	
+	\section{Regulatory Developments in Africa}
+	
+	Recent years have seen significant regulatory developments across Africa aimed at addressing plastic pollution. \cite{fpf2025regulatory} documented key 2025 updates in African waste management policies:
+	
+	\textbf{Egypt} introduced an Extended Producer Responsibility (EPR) scheme for plastic shopping bags in March 2025 under Prime Minister's Decree No. 662. Manufacturers and importers must track production, report sales, and pay fees of EGP 37.5 per kilogram of plastic sold, with revenues directed toward collection and safe disposal.
+	
+	\textbf{Ethiopia's} parliament passed legislation in June 2025 to phase out single-use plastics, targeting plastic bags with thickness less than 0.03 millimeters, as well as disposable plastic items including bags, bottles, straws, and wrappers. The law includes provisions for fines against plastic bag use.
+	
+	\textbf{Ghana} announced plans in June 2025 to ban the import, manufacture, and use of polystyrene foam containers for food, building on growing momentum for plastic restrictions across West Africa.
+	
+	\textbf{Kenya} implemented mandatory Extended Producer Responsibility regulations effective May 2025 under Legal Notice No. 176 of 2024. The Sustainable Waste Management Act requires manufacturers and importers of packaging to manage products throughout their lifecycle, including collection and recycling. Additionally, Legal Notice 181 of 2024 mandates labeling requirements for plastic packaging, including producer contact information, resin codes, and recycled content percentages.
+	
+	\textbf{Nigeria} implemented a nationwide ban on plastic straws, cutlery, sachets, bottles, and expanded polystyrene in January 2025, following announcements in June 2024.
+	
+	These regulatory developments demonstrate growing political will to address plastic pollution but also highlight implementation challenges, particularly regarding enforcement capacity and informal sector integration.
+	
+	\section{The Global Plastics Treaty Negotiations}
+	
+	The Intergovernmental Negotiating Committee (INC) for developing a legally binding global treaty on plastic pollution has conducted multiple negotiation rounds between 2022 and 2025. The most recent session (INC-5.2) concluded in Geneva in August 2025 without reaching consensus \citep{earthday2025ground, ejf2025high}.
+	
+	\cite{earthday2025ground} provided detailed insights from the Geneva negotiations, documenting the dominance of fossil fuel and plastic industry lobbyists---numbering over 234---who outnumbered scientists, Indigenous delegates, and even entire national delegations. The Chair's draft text released on August 13, 2025, removed binding plastic production caps and controls on toxic chemical additives, instead emphasizing voluntary commitments and recycling.
+	
+	The High Ambition Coalition, comprising over 100 countries including EU member states, Canada, Colombia, and small island developing states, pressed for lifecycle approaches including production limits, chemical bans, and producer accountability \citep{ejf2025high}. Their position reflects scientific consensus that curbing virgin plastic output is essential for effective pollution reduction.
+	
+	\cite{ejf2025high} reported that 57 countries called for toxic-free reuse systems, 89 demanded production cuts, 120 supported strong chemical controls, and 130 championed dedicated health articles. Despite this majority support, obstruction by a small group of oil-producing nations prevented agreement.
+	
+	The Global Trade Update released by UNCTAD in August 2025 noted that over 78\% of plastics produced are traded internationally, with 75\% of all plastic ever produced ending up as waste \citep{statesman2025end}. UNCTAD advocates for a Global Plastic Treaty that harnesses trade and investment policies to facilitate just transition.
+	
+	\section{The Wastebase Dataset and Citizen Science}
+	
+	Wastebase is a crowdsourced data collection platform operated by Unwaste.io Ltd, a UK-based social enterprise \citep{wastebase2025}. Volunteers and Data Partners use a mobile application to scan barcodes of discarded plastic bottles, capturing manufacturer country, scan country, brand, weight, and count. The data is validated and published on Kaggle for public access, covering March 2021 to March 2025 with scans from 13 countries, primarily in Sub-Saharan Africa plus Canada and the United Kingdom.
+	
+	The Wastebase dataset is particularly valuable because it captures waste at the disposal stage (scan location), providing evidence of where products end up rather than where they are legally destined. This dataset represents a novel source of observational evidence on waste disposal locations, complementing traditional customs-based trade statistics. Unlike customs data, which records declared trade flows, Wastebase captures physical evidence of waste presence in receiving countries \citep{wastebase2025}. This distinction is crucial for understanding where waste actually ends up, rather than where it is officially destined.
+	
+	\cite{taylor2026plastic} demonstrated the value of citizen science data for environmental monitoring, using Ocean Conservancy's International Coastal Cleanup data to estimate correlations between traded plastic waste and coastal litter. Their approach provides a model for integrating unconventional data sources into formal analysis.
+	
+	\section{Research Gap}
+	
+	Despite these contributions, significant gaps remain in integrating scan-based observational datasets like Wastebase into formal mathematical network models. Existing studies primarily rely on aggregated customs trade statistics \citep{oecd2024monitoring}, which measure declared trade flows rather than physical waste presence in receiving countries.
+	
+	Furthermore, although network analysis has been applied to international plastic waste trade, few studies integrate micro-level observational data with dynamic temporal network modeling, regression-based statistical inference, and link prediction within a unified framework \citep{shi2023tracing}. In particular, manufacturer-to-disposal pathways remain insufficiently examined using scan-level data, and African vulnerabilities are often obscured in aggregate trade statistics.
+	
+	Recent work on waste haven formation following China's import ban \citep{demir2025plastic, liu2025identification} highlights the need for continued monitoring of emerging destinations, particularly in Africa. \textbf{This study directly addresses the gap articulated in Section 1.2 by constructing a scan-verified network model of manufacturer-to-disposal pathways that integrates dynamic temporal network modeling, gravity-model regression, and link prediction within a single unified framework, applying it specifically to illuminate plastic bottle waste flows into and within Sub-Saharan Africa.}
+	
+	\chapter{METHODOLOGY}
+	
+	\section{Study Design}
+	
+	This study adopts a retrospective quantitative design based on secondary data analysis. The research is computational and analytical, applying graph theory and statistical network analysis to crowdsourced plastic waste data. The study follows a structured pipeline: data loading and exploration, data cleaning, network construction, computation of centrality measures, community detection, temporal analysis, gravity-model regression, and link prediction. Each stage was implemented as a discrete, independently verifiable script (Appendix B), and the numerical output of each stage was cross-checked against the tables reported in Chapter 4 before proceeding to the next stage.
+	
+	\section{Data Source}
+	
+	The dataset is obtained from Wastebase.org, a crowdsourced plastic waste monitoring platform operated by Unwaste.io Ltd, a UK-based social enterprise. The data is officially published on Kaggle and covers the period March 2021 to March 2025 \citep{wastebase2025}.
+	
+	The data was collected through a crowdsourced mobile application where users scan barcodes of discarded plastic bottle waste items. Each scan captures:
+	
+	\begin{itemize}
+		\item \textbf{Source filename:} Indicates year and month of scan (e.g., wastebase\_scan\_summary\_202103F.csv for March 2021)
+		\item \textbf{Manufacturer country:} Country where the product was manufactured
+		\item \textbf{Manufacturer name:} Company that owns the brand (may be ``UNKNOWN\_ORG'' in some cases)
+		\item \textbf{Scan country:} Country where the waste item was found and scanned
+		\item \textbf{Brand name:} Product brand
+		\item \textbf{Bottle weight:} Weight in grams (may be missing in some records)
+		\item \textbf{Bottle count:} Number of items in the scan
+	\end{itemize}
+	
+	\section{Data Cleaning and Preparation}
+	
+	The following steps were performed to prepare the data for analysis (Appendix B, Step 1 and Step 2 scripts).
+	
+	\subsection{Step 1: Extract Year Information}
+	Year information is extracted from the \texttt{Source.Name} filename using regular expressions to identify four-digit years (2021--2025). This enables temporal disaggregation and analysis of network evolution.
+	
+	\subsection{Step 2: Filter Invalid Records}
+	Records with missing manufacturer country, scan country, or bottle count are excluded, as are records with zero or negative bottle counts, and records whose country codes are not two letters or whose extracted year falls outside 2021--2025. Records where \texttt{manufacturer\_name} = ``UNKNOWN\_ORG'' are retained provided the manufacturer country field itself is valid, since manufacturer name is not used as a filtering criterion. Exact duplicate rows were identified (41 rows, $<0.04\%$ of cleaned records) but were \emph{not} removed from the working dataset reported in this thesis, so that all downstream figures in Chapter 4 are reproducible from the dataset described here; this decision and its implications are discussed further in Section 6.3.
+	
+	\subsection{Step 3: Handle Missing Weights}
+	For records missing bottle weight (95.6\% of cleaned records), the sample median weight of 24.00\,g is imputed.
+	
+	\subsection{Step 4: Create Cleaned Dataset}
+	The cleaned dataset (112,128 records, reduced from 112,223 raw records) is saved for further analysis. Table \ref{tab:summary} summarizes this cleaning process.
+	
+	\section{Network Construction}
+	
+	The plastic bottle waste flow network is modeled as a directed, weighted graph denoted by:
+	
+	\begin{equation}
+		G = (V, E, W)
+		\label{eq:network}
+	\end{equation}
+	
+	where:
+	\begin{itemize}
+		\item \(V\) is a set of countries (nodes)
+		\item \(E\) is a set of directed edges \((i, j)\) where manufacturer country \(i\) has bottles scanned in country \(j\)
+		\item \(W_{ij}\) is weight of edge \((i, j)\) defined as:
+	\end{itemize}
+	
+	\begin{equation}
+		W_{ij} = \sum_{k=1}^{n_{ij}} \text{bottle\_count}_k
+		\label{eq:weight}
+	\end{equation}
+	
+	for all scans \(k\) from manufacturer \(i\) to scan country \(j\) in the study period.
+	
+	An alternative weight based on total mass is computed as:
+	
+	\begin{equation}
+		M_{ij} = \sum_{k=1}^{n_{ij}} (\text{bottle\_count}_k \times \text{bottle\_weight}_k)
+		\label{eq:mass_weight}
+	\end{equation}
+	
+	The resulting network is not guaranteed, a priori, to be a single connected structure: a country that only ever scans its own domestically manufactured bottles, with no recorded international flow in either direction, forms an isolated component. Weak connectivity of the constructed network was therefore checked explicitly rather than assumed (Section 4.2).
+	
+	\section{Centrality Measures}
+	
+	\subsection{Out-Degree (Weighted)}
+	
+	Measures total exports from a country:
+	
+	\begin{equation}
+		s_i^{out} = \sum_{j \in V} W_{ij}
+		\label{eq:outdegree}
+	\end{equation}
+	
+	\subsection{In-Degree (Weighted)}
+	
+	Measures total imports received by a country:
+	
+	\begin{equation}
+		s_i^{in} = \sum_{j \in V} W_{ji}
+		\label{eq:indegree}
+	\end{equation}
+	
+	\subsection{Betweenness Centrality}
+	
+	Betweenness centrality is computed on the undirected, symmetrized network and reinterpreted as \emph{sink diversity}---the extent to which a country receives waste from diverse exporter communities. This novel reinterpretation, introduced specifically for this study, re-purposes a classic graph-theoretic measure to capture a structurally meaningful property of waste flow networks: countries with high sink diversity serve as convergence points for waste originating from multiple, structurally distinct communities of exporters.
+	
+	\begin{equation}
+		B(v) = \sum_{s \neq v \neq t} \frac{\sigma_{st}(v)}{\sigma_{st}}
+		\label{eq:betweenness}
+	\end{equation}
+	
+	where \(\sigma_{st}\) is the number of shortest paths between nodes \(s\) and \(t\) and \(\sigma_{st}(v)\) is the number of those paths passing through \(v\). This measure, a key concept in social network analysis, was introduced by \cite{freeman1977set}.
+	
+	\subsection{Clustering Coefficient}
+	
+	Measures local connectivity:
+	
+	\begin{equation}
+		C_i = \frac{2T(i)}{\deg(i)(\deg(i) - 1)}
+		\label{eq:clustering}
+	\end{equation}
+	
+	where \(T(i)\) is the number of triangles through node \(i\). This measure, in the context of small-world networks, was popularized by \cite{watts1998collective}.
+	
+	\subsection{PageRank}
+	
+	PageRank provides an alternative measure of node importance, accounting for both the quantity and quality of connections:
+	
+	\begin{equation}
+		PR(i) = \frac{1-d}{N} + d \sum_{j \in M(i)} \frac{PR(j)}{L(j)}
+		\label{eq:pagerank}
+	\end{equation}
+	
+	where \(d\) is a damping factor (0.85), \(N\) is the number of nodes, \(M(i)\) are nodes linking to \(i\), and \(L(j)\) is the number of outbound edges from \(j\). This algorithm was introduced for ranking web pages by \cite{brin1998anatomy}.
+	
+	\section{Community Detection: Louvain Algorithm}
+	
+	The Louvain algorithm detects communities by maximizing modularity:
+	
+	\begin{equation}
+		Q = \frac{1}{2m} \sum_{ij} \left[ A_{ij} - \frac{k_i k_j}{2m} \right] \delta(c_i, c_j)
+		\label{eq:modularity}
+	\end{equation}
+	
+	where:
+	\begin{itemize}
+		\item \(A_{ij}\) = weight of edge between \(i\) and \(j\) (symmetrized)
+		\item \(k_i = \sum_j A_{ij}\) = weighted degree of node \(i\)
+		\item \(m = \frac{1}{2} \sum_{ij} A_{ij}\) = total edge weight
+		\item \(\delta(c_i, c_j) = 1\) if \(i\) and \(j\) are in same community, else 0
+	\end{itemize}
+	
+	The algorithm proceeds iteratively through modularity optimization and community aggregation phases, following \cite{blondel2008fast}. Because Louvain's internal community index labels are an arbitrary artifact of implementation and are not guaranteed to be stable across runs even with a fixed random seed, community labels reported in this thesis (Table \ref{tab:communities}) were anchored to a fixed reference partition by matching country membership sets, ensuring that ``Community 1'' refers to the same set of countries throughout the document.
+	
+	\section{Temporal Network Analysis}
+	
+	For each year \(t \in \{2021, 2022, 2023, 2024, 2025\}\), a subgraph \(G_t = (V_t, E_t, W_t)\) is constructed from that year's records only. The following metrics are compared across years:
+	
+	\begin{itemize}
+		\item Number of nodes and edges
+		\item Network density: \(\rho_t = \frac{2|E_t|}{|V_t|(|V_t| - 1)}\)
+		\item Centrality rankings (Spearman rank correlation between 2021 and 2025 to measure ranking stability)
+		\item Community composition stability (Adjusted Rand Index between consecutive years)
+		\item Identification of new flows appearing in 2025 that were absent in 2021--2024
+	\end{itemize}
+	The Spearman rank correlation coefficient \citep{spearman1904proof} is used to assess ranking stability. The Adjusted Rand Index \citep{hubert1985comparing} is used to quantify the stability of community assignments across years, measuring agreement between partitions beyond what would be expected by chance (0 = random agreement, 1 = perfect agreement). As 2025 data cover only the first three months of that year, all 2025-specific figures should be read as partial-year observations rather than complete annual totals.
+	
+	\section{Gravity Model for Flow Magnitude}
+	
+	\subsection{Theoretical Framework}
+	
+	The gravity model, originally developed for international trade \citep{tingbergen1962shaping}, is adapted here to analyze plastic waste flows. The model posits that bilateral flows are related to the economic size of the origin and destination countries and to the geographic and institutional distance between them.
+	
+	\subsection{Model Specification}
+	
+	To identify factors influencing waste flow volumes, the following gravity-type regression model is estimated by Ordinary Least Squares:
+	
+	\begin{equation}
+		\log(Y_{ij}+1) = \beta_0 + \beta_1 \log(\text{Distance}_{ij}) + \beta_2 \text{Contiguity}_{ij} + \beta_3 \text{Colonial}_{ij} + \beta_4 \log(\text{GDP}_i) + \beta_5 \log(\text{GDP}_j) + \beta_6\, \text{Same}_{ij} + \epsilon_{ij}
+		\label{eq:gravity}
+	\end{equation}
+	
+	where:
+	\begin{itemize}
+		\item \(Y_{ij}\) = total bottle count observed flowing from manufacturer country \(i\) to scan country \(j\)
+		\item \(\text{Distance}_{ij}\) = geographic distance between country centroids (km), calculated using the Haversine formula (domestic, \(i=j\), flows are assigned a nominal distance of 100 km)
+		\item \(\text{Contiguity}_{ij} = 1\) if countries share a border, 0 otherwise
+		\item \(\text{Colonial}_{ij} = 1\) if countries had a documented colonial relationship, 0 otherwise
+		\item \(\text{Same}_{ij} = 1\) if \(i = j\) (domestic flow), 0 otherwise
+		\item \(\text{GDP}_i, \text{GDP}_j\) = Gross Domestic Product (current US\$) of the exporter and importer, averaged over 2021--2024
+	\end{itemize}
+	
+	This specification follows \cite{anderson2010gravity} and has been applied to waste trade by \cite{wang2020structure} and \cite{demir2025plastic}.
+	
+	\subsection{Haversine Distance Formula}
+	
+	The geographic distance between countries is calculated using the Haversine formula:
+	
+	\begin{equation}
+		d = 2r \times \arcsin\left(\sqrt{\sin^2\left(\frac{\phi_2 - \phi_1}{2}\right) + \cos(\phi_1) \cos(\phi_2) \sin^2\left(\frac{\lambda_2 - \lambda_1}{2}\right)}\right)
+		\label{eq:haversine}
+	\end{equation}
+	
+	where \(r\) = Earth's radius (6,371 km), \(\phi_1, \phi_2\) are the latitudes of the two points in radians, and \(\lambda_1, \lambda_2\) are their longitudes in radians \citep{robusto1957cosine}.
+	
+	\subsection{GDP Data}
+	
+	GDP data (current US\$) for all 68 network countries were obtained from International Monetary Fund World Economic Outlook estimates, cross-referenced against World Bank World Development Indicators \citep{worldbank2025}. To align with the multi-year span of the flow data and to smooth annual fluctuations, GDP for each country was averaged over the four full years for which the flow data provide complete annual coverage (2021--2024); 2025 was excluded from the GDP average because the corresponding flow data cover only the first quarter of that year. This is a correction of an earlier draft specification, in which the GDP series inadvertently used the annual GDP \emph{growth rate} (percentage) rather than the GDP \emph{level} (current US\$); the corrected specification changes the substantive interpretation of the exporter-GDP effect from an economic-growth argument to an economic-size argument, consistent with standard gravity-model theory (Section 5.3.1).
+	
+	\subsection{Model Diagnostics and Regression Strategy}
+	
+	Prior to interpreting the regression coefficients, the following assumptions of the linear regression model were tested formally, rather than assumed:
+	\begin{itemize}
+		\item \textbf{Homoscedasticity} was tested using the Breusch--Pagan test.
+		\item \textbf{Multicollinearity} was assessed using the Variance Inflation Factor (VIF) for each predictor.
+		\item \textbf{Normality of residuals} was tested using the Jarque--Bera test.
+		\item \textbf{Autocorrelation} was assessed using the Durbin--Watson statistic.
+		\item \textbf{Influential observations} were identified using Cook's distance, with the conventional threshold of \(4/n\).
+	\end{itemize}
+	Where the Breusch--Pagan test indicated heteroscedasticity, Heteroscedasticity-Consistent (HC3) robust standard errors are reported alongside the classical OLS standard errors (Section 4.7, Appendix C).
+	
+	\paragraph{Note on regression specification:} While the initial research proposal planned a Poisson or Negative Binomial specification given the count nature of the dependent variable, a Poisson regression was estimated and exhibited severe overdispersion (the estimated dispersion parameter far exceeded 1), formally violating the Poisson model's equidispersion assumption. A Negative Binomial alternative was also explored but yielded convergence issues with the full set of predictors. Following the approach of \cite{demir2025plastic}, who similarly adopted OLS on log-transformed flows in the presence of overdispersed waste-trade count data, the OLS specification with log\((Y_{ij}+1)\) as the dependent variable and HC3 robust standard errors was adopted as the primary model. The Poisson results are reported in Appendix C for completeness but are not used for inference in Chapter 4 or Chapter 5.
+	
+	\section{Link Prediction Algorithms}
+	
+	Four link prediction methods forecast potential new waste pathways among country pairs with no currently observed flow in either direction, following approaches used in the network analysis literature \citep{shi2023tracing, liben2009link}. All four are computed on the undirected, symmetrized network, and all four are, by construction, restricted to pairs \(u \neq v\); they cannot assign a score to a domestic (self-loop) flow.
+	
+	\subsection{Common Neighbors}
+	
+	\begin{equation}
+		\text{CN}(x,y) = |\Gamma(x) \cap \Gamma(y)|
+		\label{eq:cn}
+	\end{equation}
+	
+	This method counts the number of common neighbors shared by two nodes, following the reasoning of \cite{newman2001clustering}.
+	
+	\subsection{Adamic--Adar Index}
+	
+	\begin{equation}
+		\text{AA}(x,y) = \sum_{z \in \Gamma(x) \cap \Gamma(y)} \frac{1}{\log |\Gamma(z)|}
+		\label{eq:aa}
+	\end{equation}
+	
+	This method assigns higher weight to common neighbors with fewer connections, as they are more informative, following \cite{adamic2003friends}.
+	
+	\subsection{Preferential Attachment}
+	
+	\begin{equation}
+		\text{PA}(x,y) = |\Gamma(x)| \times |\Gamma(y)|
+		\label{eq:pa}
+	\end{equation}
+	
+	This method is based on the principle that nodes with higher degrees are more likely to form new connections, following the rich-get-richer phenomenon described by \cite{barabasi1999emergence}.
+	
+	\subsection{Resource Allocation}
+	
+	\begin{equation}
+		\text{RA}(x,y) = \sum_{z \in \Gamma(x) \cap \Gamma(y)} \frac{1}{|\Gamma(z)|}
+	\end{equation}
+	
+	A combined score is computed as \(\text{Score}(x,y) = \text{CN}(x,y) + \text{AA}(x,y) + \text{PA}(x,y)/100 + \text{RA}(x,y)\), with the Preferential Attachment term rescaled by a factor of 100 so that no single component dominates the sum given the differing natural scales of the four measures.
+	
+	\subsection{Validation}
+	
+	The dataset is split into a training period (2021--2024) and a test period (2025 partial-year). New country pairs appearing only in the test period are compared against the top-\(K\) predicted pairs using precision and recall:
+	
+	\begin{equation}
+		\text{Precision} = \frac{|\text{Predicted}_K \cap \text{Actual}|}{K}, \qquad
+		\text{Recall} = \frac{|\text{Predicted}_K \cap \text{Actual}|}{|\text{Actual}|}
+		\label{eq:precision_recall}
+	\end{equation}
+	
+	Because the prediction algorithms are restricted to pairs \(u \neq v\), any domestic (self-loop) flow appearing for the first time in the test period is, by construction, outside the set of outcomes the model is capable of predicting; this is treated explicitly in the recall calculation reported in Section 4.9.
+	
+	\section{Software Implementation}
+	
+	The analysis is implemented using Python 3.11+ with the following libraries: pandas (data cleaning, aggregation, and manipulation), networkx (network construction and graph-theoretic analysis), python-louvain (Louvain community detection), matplotlib (visualization), statsmodels (OLS, HC3 robust inference, and diagnostic testing), and scipy (Spearman correlation and probability-plot diagnostics).
+	
+	\section{Ethical Considerations}
+	
+	No human subjects are directly involved. The data is anonymized and publicly sourced through Kaggle \citep{wastebase2025}. Credit is given to Wastebase.org and its Data Partners. Analysis avoids misrepresenting countries or drawing conclusions that could stigmatize waste-receiving nations. All code and results are made openly available on GitHub to support reproducibility and further research.
+	
+	\chapter{RESULTS}
+	
+	\section{Data Overview}
+	
+	The raw Wastebase export contained 112,223 scan records. Following the cleaning procedure described in Section 3.3, 112,128 valid records were retained (a reduction of 95 records, or 0.08\%), representing 11,313,189 bottles and an estimated 296 tonnes of plastic. These records span 68 distinct manufacturer countries and 40 distinct scan countries; the union of the two sets --- the set of countries appearing in the network in \emph{either} role --- comprises 68 countries, connected by 316 unique manufacturer-to-scan country pairs. The complete code for the analysis, including data processing and network construction, is available in Appendix B~\ref{appendixB}.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Summary of Wastebase Dataset (2021--2025)}
+		\begin{tabular}{lc}
+			\toprule
+			\textbf{Metric} & \textbf{Value} \\
+			\midrule
+			Total records (raw) & 112,223\\
+			Total records (cleaned) & 112,128\\
+			Total bottles & 11,313,189 \\
+			Total weight (tonnes) & 296 \\
+			Unique manufacturer countries & 62\\
+			Unique scan countries & 40\\
+			Union of manufacturer/scan countries (network nodes) & 68\\
+			Unique manufacturer-scan country pairs (network edges) & 316\\
+			Records with missing weight & 107,191 (95.6\%) \\
+			Median bottle weight & 24.00 g \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:summary}
+		\begin{minipage}{0.95\textwidth}
+			\vspace{2mm}
+			\footnotesize\textit{Note:} Manufacturer and scan country counts are reported separately because they describe different roles in the network: 62 countries appear as a declared manufacturer at least once, 40 appear as a scan (disposal) location at least once, and these sets overlap substantially but are not identical --- 68 is the size of their union, which is the correct figure for the total node count of the network (Table \ref{tab:network_summary}), not a third, independent count.
+		\end{minipage}
+	\end{table}
+	
+	\section{Network Construction and Structure}
+	
+	The observed international plastic bottle waste network comprises 68 nodes (countries) and 316 directed edges (unique waste pathways). Table \ref{tab:network_summary} summarizes network properties. The full list of countries in the network is provided in Appendix A~\ref{appendixA}.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Global Network Summary Statistics}
+		\begin{tabular}{lc}
+			\toprule
+			\textbf{Metric} & \textbf{Value} \\
+			\midrule
+			Number of nodes (countries) & 68 \\
+			Number of edges (flows) & 316 \\
+			Network density & 0.0694 \\
+			Average degree & 9.29 \\
+			Maximum degree & 50 \\
+			Minimum degree & 1 \\
+			Reciprocity & 0.1835 \\
+			Weakly connected & No (3 components) \\
+			Domestic (self-loop) flows & 23 \\
+			Total bottles & 11,313,189 \\
+			Total weight (tonnes) & 296 \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:network_summary}
+		\begin{minipage}{0.95\textwidth}
+			\vspace{2mm}
+			\footnotesize\textit{Note:} The network is not a single connected structure. It consists of a giant component of 66 countries, together with two countries --- Algeria and Sierra Leone --- that appear in the data only as a domestic (self-loop) flow, with no recorded international import or export in either direction, and therefore form their own isolated one-country components. This is the structural reason both countries appear as singleton communities in Table \ref{tab:communities}.
+		\end{minipage}
+	\end{table}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{world_trade_network_curved.png}
+		\caption{Observed international plastic bottle waste network with Louvain communities coloured. Node size is proportional to total waste volume (exports plus imports); edge width is proportional to $\log(1+\text{bottle count})$ to prevent Mozambique's exceptionally large flows from visually dominating the layout. Self-loops (domestic flows) are omitted from the drawing for clarity but are included in all reported statistics.}
+		\label{fig:communities}
+	\end{figure}
+	
+	\section{Centrality Measures}
+	
+	\subsection{Top Exporters (Out-Degree)}
+	
+	Weighted out-degree centrality measures total waste exported from each country. Table \ref{tab:exporters} shows the top 10 exporting countries.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Top 10 Exporting Countries (Manufacturers)}
+		\begin{tabular}{lcc}
+			\toprule
+			\textbf{Rank} & \textbf{Country} & \textbf{Bottles Exported} \\
+			\midrule
+			1 & Mozambique (MZ) & 5,826,413 \\
+			2 & United States (US) & 2,040,972 \\
+			3 & Tanzania (TZ) & 1,608,712 \\
+			4 & DRC (CD) & 298,329 \\
+			5 & Malawi (MW) & 257,320 \\
+			6 & Kenya (KE) & 208,743 \\
+			7 & United Kingdom (GB) & 196,577 \\
+			8 & Ghana (GH) & 190,874 \\
+			9 & Zambia (ZM) & 121,208 \\
+			10 & Rwanda (RW) & 103,620 \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:exporters}
+	\end{table}
+	
+	\begin{figure}[H]\centering\includegraphics[width=0.75\textwidth]{fig_top10_exporters.png}\caption{Top 10 exporting countries by weighted out-degree (total bottles exported), 2021--2025.}\label{fig:top10_exporters}\end{figure}
+	
+	\subsection{Top Importers (In-Degree)}
+	
+	Weighted in-degree centrality measures total waste received by each country. Table \ref{tab:importers} shows the top 10 importing countries.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Top 10 Importing Countries (Waste Destinations)}
+		\begin{tabular}{lcc}
+			\toprule
+			\textbf{Rank} & \textbf{Country} & \textbf{Bottles Imported} \\
+			\midrule
+			1 & Mozambique (MZ) & 7,458,222 \\
+			2 & Tanzania (TZ) & 1,465,021 \\
+			3 & Malawi (MW) & 577,505 \\
+			4 & Rwanda (RW) & 462,245 \\
+			5 & Kenya (KE) & 355,641 \\
+			6 & Ghana (GH) & 343,283 \\
+			7 & DRC (CD) & 320,621 \\
+			8 & Uganda (UG) & 181,151 \\
+			9 & Canada (CA) & 47,497 \\
+			10 & Zambia (ZM) & 42,285 \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:importers}
+	\end{table}
+	
+	\subsection{Betweenness Centrality (Sink Diversity)}
+	
+	Betweenness centrality, reinterpreted as sink diversity, measures the extent to which a country receives waste from diverse exporter communities. Table \ref{tab:betweenness} shows the top 10 countries by betweenness centrality.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Top 10 Countries by Betweenness Centrality (Sink Diversity)}
+		\begin{tabular}{lc}
+			\toprule
+			\textbf{Country} & \textbf{Betweenness Centrality} \\
+			\midrule
+			United States (US) & 0.3342 \\
+			Switzerland (CH) & 0.2822 \\
+			Mozambique (MZ) & 0.2607 \\
+			DRC (CD) & 0.2112 \\
+			Tanzania (TZ) & 0.2062 \\
+			Cameroon (CM) & 0.1949 \\
+			Germany (DE) & 0.1872 \\
+			Angola (AO) & 0.1594 \\
+			Uganda (UG) & 0.1375 \\
+			Nigeria (NG) & 0.1242 \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:betweenness}
+	\end{table}
+	
+	\subsection{PageRank}
+	
+	PageRank provides an alternative measure of node importance in the network. Table \ref{tab:pagerank} shows the top 10 countries by PageRank.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Top 10 Countries by PageRank}
+		\begin{tabular}{lc}
+			\toprule
+			\textbf{Country} & \textbf{PageRank} \\
+			\midrule
+			Mozambique (MZ) & 0.1956 \\
+			Ghana (GH) & 0.1697 \\
+			Rwanda (RW) & 0.1531 \\
+			Malawi (MW) & 0.1002 \\
+			Kenya (KE) & 0.0440 \\
+			DRC (CD) & 0.0416 \\
+			Tanzania (TZ) & 0.0410 \\
+			Uganda (UG) & 0.0289 \\
+			Canada (CA) & 0.0190 \\
+			Cameroon (CM) & 0.0179 \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:pagerank}
+	\end{table}
+	
+	\section{Community Detection}
+	
+	The Louvain algorithm identified 8 distinct communities within the global plastic waste network. Table \ref{tab:communities} shows the composition of each community, with country codes anchored to a fixed reference partition as described in Section 3.7.
+	
+	\begin{longtable}{c p{9cm} c}
+		\caption{Communities Detected in the Plastic Waste Network}\\
+		\toprule
+		\textbf{Community} & \textbf{Member Countries} & \textbf{Total Flow (bottles)} \\
+		\midrule
+		\endfirsthead
+		\multicolumn{3}{c}{\tablename\ \thetable{} -- Continued} \\
+		\toprule
+		\textbf{Community} & \textbf{Member Countries} & \textbf{Total Flow (bottles)} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		1 & BE, DE, DK, MW, ZM, ZW & 380,175 \\
+		2 & DZ (isolated; domestic-only) & 2 \\
+		3 & CD, KW & 298,140 \\
+		4 & IN, KE, LR, RU & 196,931 \\
+		5 & AE, AU, CL, CO, HU, LS, LT, MZ, PH, PT, SZ, US, ZA & 7,332,970 \\
+		6 & AO, AR, BM, BR, CA, CH, CI, CM, CN, CY, ES, FR, GB, GH, GM, GR, ID, IE, JP, KR, LU, NG, PL, QA, SA, SG, SN, TH, TR, UG & 392,139 \\
+		7 & AT, BD, EG, KM, MT, MY, NL, RW, TZ, UA, VN & 1,559,329 \\
+		8 & SL (isolated; domestic-only) & 34 \\
+		\label{tab:communities}
+	\end{longtable}
+	
+	\section{Temporal Analysis}
+	
+	The network was analyzed annually from 2021 to 2025. Table \ref{tab:temporal} shows the evolution of key network metrics; note that the 2025 row reflects only the first quarter of that year.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Temporal Evolution of the Plastic Waste Network (2021--2025)}
+		\begin{tabular}{lccccc}
+			\toprule
+			\textbf{Year} & \textbf{Records} & \textbf{Bottles} & \textbf{Countries} & \textbf{Flows} & \textbf{Growth} \\
+			\midrule
+			2021 & 6,284 & 325,708 & 33 & 81 & --- \\
+			2022 & 20,113 & 2,122,678 & 45 & 157 & +551.7\% \\
+			2023 & 30,563 & 3,309,637 & 55 & 213 & +55.9\% \\
+			2024 & 42,523 & 4,241,208 & 67 & 305 & +28.1\% \\
+			2025$^{*}$ & 12,645 & 1,313,958 & 68 & 305 & -69.0\% \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:temporal}
+		\begin{minipage}{0.95\textwidth}
+			\vspace{2mm}
+			\footnotesize $^{*}$2025 data cover January--March only; the apparent decline reflects partial-year coverage, not a genuine reversal of the growth trend.
+		\end{minipage}
+	\end{table}
+	
+	The stability of exporter rankings between 2021 and 2025 was assessed using the Spearman rank correlation of weighted out-degree across the 33 countries present in both years. The correlation was $\rho = 0.598$ ($p\text{-value} = 0.0002$), indicating moderate stability: the identity of major exporters is broadly consistent over the period, but the network has also undergone material re-ranking, consistent with the substantial growth in network complexity documented above.
+	
+	\subsection{Community Stability Over Time}
+	
+	Community assignments were compared between 2021 and 2024 using the Adjusted Rand Index (ARI). The ARI was 0.412, indicating moderate agreement between the two community partitions that is substantially above what would be expected by chance ($\text{ARI} = 0$). This suggests that while the core community structure is recognizable across years, the expansion of the network from 33 to 67 countries has materially reshaped community boundaries. The partial 2025 data were excluded from this comparison due to incomplete year coverage.
+	
+	\section{Malawi-Specific Findings}
+	
+	Malawi emerges as the third largest importer of plastic bottle waste in the network. The partial data for 2025 shows a decline in Malawi's imports, but this likely reflects incomplete data collection (only 3 months of data) rather than a genuine trend reversal. Table \ref{tab:malawi_imports} shows the sources of waste imported to Malawi.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Sources of Plastic Waste Imported to Malawi}
+		\begin{tabular}{lcc}
+			\toprule
+			\textbf{Source Country} & \textbf{Bottles} & \textbf{Percentage} \\
+			\midrule
+			Malawi (domestic) & 256,930 & 44.5\% \\
+			Tanzania & 113,067 & 19.6\% \\
+			United States & 78,562 & 13.6\% \\
+			Zambia & 63,257 & 11.0\% \\
+			Belgium & 22,096 & 3.8\% \\
+			United Kingdom & 12,843 & 2.2\% \\
+			South Africa & 8,765 & 1.5\% \\
+			Kenya & 6,432 & 1.1\% \\
+			Mozambique & 4,321 & 0.7\% \\
+			Other & 11,232 & 1.9\% \\
+			\midrule
+			\textbf{Total} & \textbf{577,505} & \textbf{100\%} \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:malawi_imports}
+	\end{table}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{Plastic Bottles import MW.png}
+		\caption{Sources of plastic waste imported to Malawi, 2021--2025. Domestic waste (44.5\%) is the single largest category, followed by Tanzania (19.6\%) and the United States (13.6\%).}
+		\label{fig:malawi_imports}
+	\end{figure}
+	
+	Malawi also exports waste to other countries, as shown in Table \ref{tab:malawi_exports}; 99.8\% of Malawi's recorded ``exports'' are in fact domestic flows (Malawi scanning its own manufactured bottles), with genuine cross-border exports to Mozambique and Zambia comprising a negligible fraction of the total.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Destinations of Plastic Waste Exported from Malawi}
+		\begin{tabular}{lcc}
+			\toprule
+			\textbf{Destination Country} & \textbf{Bottles} & \textbf{Percentage} \\
+			\midrule
+			Malawi (domestic) & 256,930 & 99.8\% \\
+			Mozambique & 245 & 0.1\% \\
+			Zambia & 145 & 0.1\% \\
+			\midrule
+			\textbf{Total} & \textbf{257,320} & \textbf{100\%} \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:malawi_exports}
+	\end{table}
+	
+	\section{Gravity Model Results}
+	
+	\subsection{Model Selection}
+	
+	Three regression approaches were considered: Ordinary Least Squares (OLS) on $\log(Y_{ij}+1)$, Poisson regression, and Negative Binomial regression. The Poisson model exhibited severe overdispersion and was rejected as inappropriate (Appendix C); the OLS specification is used for inference throughout this chapter.
+	
+	\subsection{Diagnostic Testing}
+	
+	The following diagnostic tests were applied to the fitted OLS model before interpreting its coefficients:
+	
+	\begin{itemize}
+		\item \textbf{Breusch--Pagan test} for heteroscedasticity: statistically significant ($p\text{-value} < 0.0001$), indicating that the classical OLS standard errors are unreliable. HC3 heteroscedasticity-robust standard errors are therefore used for all hypothesis tests reported below.
+		\item \textbf{Variance Inflation Factors}: all predictors below 6 (highest: $\log(\text{Distance})$, VIF $= 5.8$), indicating no serious multicollinearity.
+		\item \textbf{Jarque--Bera test} for residual normality: not significant ($p\text{-value} = 0.57$), consistent with approximately normal residuals.
+		\item \textbf{Durbin--Watson statistic}: 1.73, close to the value of 2 expected under no autocorrelation.
+		\item \textbf{Cook's distance}: five observations exceed the conventional $4/n$ threshold; none are extreme enough (all $\ll 1$) to warrant exclusion, but their presence is noted as a robustness caveat.
+	\end{itemize}
+	
+	Diagnostic plots supporting these tests are presented in Figures \ref{fig:residuals_fitted} and \ref{fig:qq}, with the complete set of seven diagnostic plots given in Appendix C.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\textwidth]{fig_residuals_vs_fitted.png}
+		\caption{Gravity model diagnostic: residuals plotted against fitted values. The absence of a strong funnel or curved pattern is consistent with the Breusch--Pagan test result once HC3 robust standard errors are applied.}
+		\label{fig:residuals_fitted}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\textwidth]{fig_qq_plot.png}
+		\caption{Gravity model diagnostic: normal quantile--quantile plot of studentized residuals against theoretical normal quantiles. Close adherence to the reference line supports the Jarque--Bera test result of approximate normality.}
+		\label{fig:qq}
+	\end{figure}
+	
+	\subsection{Regression Results}
+	
+	Table \ref{tab:gravity} presents the OLS coefficients with both classical and HC3 robust standard errors; inference is based on the HC3 column.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Gravity Model Regression Results (OLS, $n=316$)}
+		\begin{tabular}{lccc}
+			\toprule
+			\textbf{Variable} & \textbf{Coefficient} & \textbf{HC3 Std. Error} & \textbf{HC3 $p$-value} \\
+			\midrule
+			Constant & 5.16 & 2.19 & 0.019 \\
+			log(Distance) & 0.154 & 0.213 & 0.469 \\
+			log(GDP exporter) & 0.172 & 0.086 & 0.050 \\
+			log(GDP importer) & -0.443 & 0.081 & $<$0.001 \\
+			Same country & 4.180 & 1.021 & $<$0.001 \\
+			Colonial tie & 0.933 & 0.712 & 0.191 \\
+			Contiguity & 2.097 & 0.559 & $<$0.001 \\
+			\midrule
+			\multicolumn{4}{l}{$R^2 = 0.190$, Adjusted $R^2 = 0.174$} \\
+			\multicolumn{4}{l}{$F$-statistic $= 12.05$ ($p\text{-value} < 0.001$), Observations $= 316$} \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:gravity}
+		\begin{minipage}{0.95\textwidth}
+			\vspace{2mm}
+			\footnotesize\textit{Note:} GDP is measured as GDP (current US\$), averaged over 2021--2024 (IMF World Economic Outlook, cross-referenced against World Bank data), not GDP growth rate. Standard errors are HC3 (heteroscedasticity-robust); the Breusch--Pagan test confirmed that classical OLS standard errors are not valid for this model (Section 4.7.2).
+		\end{minipage}
+	\end{table}
+	
+	\section{Link Prediction}
+	
+	Link prediction algorithms were applied to forecast potential new waste pathways among the $\binom{68}{2} - 316 = 2{,}014$ country pairs with no currently observed international flow. Table \ref{tab:predictions} shows the top 20 predicted new waste flows by combined score.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Top 20 Predicted New Waste Pathways}
+		\begin{tabular}{clc}
+			\toprule
+			\textbf{Rank} & \textbf{Predicted Flow} & \textbf{Combined Score} \\
+			\midrule
+			1  & Ghana $\to$ Rwanda & 31.43 \\
+			2  & Ghana $\to$ Uganda & 29.09 \\
+			3  & Switzerland $\to$ United States & 26.00 \\
+			4  & Kenya $\to$ Malawi & 24.63 \\
+			5  & Democratic Republic of the Congo $\to$ South Africa & 24.56 \\
+			6  & Ghana $\to$ Malawi & 23.09 \\
+			7  & Tanzania $\to$ France & 22.04 \\
+			8  & Canada $\to$ Tanzania & 22.02 \\
+			9  & Canada $\to$ Kenya & 19.36 \\
+			10 & Tanzania $\to$ Germany & 19.11 \\
+			11 & Netherlands $\to$ United States & 18.32 \\
+			12 & Ghana $\to$ Germany & 17.83 \\
+			13 & Switzerland $\to$ France & 17.73 \\
+			14 & South Africa $\to$ Zambia & 16.75 \\
+			15 & Switzerland $\to$ Netherlands & 16.67 \\
+			16 & Mozambique $\to$ Spain & 15.74 \\
+			17 & Kenya $\to$ Zambia & 15.45 \\
+			18 & Zambia $\to$ France & 14.66 \\
+			19 & Belgium $\to$ South Africa & 14.29 \\
+			20 & Switzerland $\to$ Germany & 14.23 \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:predictions}
+	\end{table}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{fig_link_predictions.png}
+		\caption{Observed waste flows (blue, solid; top 30 by volume) versus the top 15 predicted new pathways not currently present in the data (red, dashed). Node size is proportional to total flow volume.}
+		\label{fig:predictions}
+	\end{figure}
+	
+	\section{New Pathways Observed in 2025}
+	
+	Six new manufacturer-scan country pairs appeared in the 2025 (partial-year) data that were not present in 2021--2024. These are shown in Table \ref{tab:new_flows_2025}.
+	
+	\begin{table}[H]
+		\centering
+		\caption{New Waste Pathways Observed in 2025}
+		\begin{tabular}{lc}
+			\toprule
+			\textbf{Flow} & \textbf{Bottles} \\
+			\midrule
+			Algeria $\to$ Algeria (domestic) & 2 \\
+			United States $\to$ South Korea & 60 \\
+			Switzerland $\to$ Nigeria & 2 \\
+			Poland $\to$ Cameroon & 15 \\
+			United Kingdom $\to$ Nigeria & 2 \\
+			Ghana $\to$ Cameroon & 3 \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:new_flows_2025}
+	\end{table}
+	
+	None of the top 20 predicted pathways (Table \ref{tab:predictions}) materialized in this window. This is not, by itself, evidence against the predictive model: predictions describe pathways that are structurally plausible but not yet observed, evaluated here against only three months of subsequent data, and one of the six new pathways (Algeria$\to$Algeria) is a domestic flow that the link prediction algorithms cannot, by construction, ever predict, since they only search pairs $u \neq v$ (Section 3.9.5). Excluding that pathway, the model had five genuinely predictable candidate flows against which to be judged; precision and recall at $K=10,20,50,100$ were all 0.00 under this short, partial-year validation window (Appendix D), which should be read as a statement about the shortness of the validation period rather than a definitive assessment of the model.
+	
+	\chapter{DISCUSSION}
+	
+	\section{Interpretation of Network Structure}
+	
+	The observed international plastic bottle waste network exhibits characteristics typical of many real-world networks, with a small number of highly connected hubs and many countries with few connections. The network density of 0.0694 indicates that approximately 7\% of all possible directed country pairs have an established waste flow, comparable to the connectivity reported for other global trade networks \citep{liu2022evolution, wang2020structure}.
+	
+	Unlike a simple density figure, however, the connectivity analysis in Section 4.2 shows that the network is not a single connected structure: Algeria and Sierra Leone form isolated one-country components, with no recorded international flow in either direction. This is a direct consequence of the Wastebase sampling design (Section 6.3) rather than evidence that these countries have no international plastic waste trade; it means only that no scan recorded in the dataset links either country internationally during the study period.
+	
+	The identification of Mozambique, the United States, and Tanzania as top exporters aligns with expectations. The United States, as a major consumer economy, generates substantial plastic waste exported globally \citep{wang2020structure}. However, the prominence of Mozambique and Tanzania as both major exporters \emph{and} major importers is noteworthy and suggests significant domestic recycling and re-export activities within the region, possibly reflecting informal recycling sectors that process waste for local reuse \citep{yeboaa2025sustainable}.
+	
+	\section{Malawi as a Major Waste Sink}
+	
+	A key finding of this research is Malawi's position as the third-largest importer of plastic bottle waste, receiving 577,505 bottles over the study period. This is particularly significant given Malawi's limited formal waste management infrastructure \citep{aragaw2025plastic}. The fact that 44.5\% of this waste originates domestically indicates substantial local consumption and inadequate recycling capacity, rather than international imports being the dominant driver of Malawi's waste burden.
+	
+	The sources of Malawi's imports---primarily domestic, followed by Tanzania, the United States, and Zambia---reveal both regional and long-distance waste trading patterns. The presence of Belgium as a source (3.8\%) suggests some European waste continues to reach Malawi despite Basel Convention amendments \citep{wen2021china}, supporting concerns raised by \cite{shomuyiwa2023plastic} that African countries remain vulnerable to waste imports from developed nations.
+	
+	The temporal trend of Malawi's imports shows substantial growth over 2021--2024, mirroring the global trend of increasing waste trade to Africa following China's 2018 import ban \citep{liu2022evolution, demir2025plastic}. The partial 2025 data show a decline, but this reflects incomplete year coverage rather than a genuine trend reversal (Section 4.5).
+	
+	\section{Drivers of Waste Flows}
+	
+	The gravity model results, estimated with the corrected GDP-level data and HC3 robust standard errors (Table \ref{tab:gravity}), provide the following insights into the mechanisms driving global plastic waste trade.
+	
+	\subsection{Economic Factors}
+	
+	The positive coefficient for exporter GDP (0.172) is directionally consistent with the hypothesis that wealthier countries export more waste, in line with previous studies \citep{liu2022evolution, li2023unraveling, liu2025identification}. However, once GDP is measured correctly as an economic-size variable (rather than a growth rate, as in an earlier draft specification) and heteroscedasticity-robust inference is applied, this effect is only borderline significant ($p\text{-value} = 0.050$). This should be reported as a marginal, not a strongly confirmed, effect: the data are consistent with the pollution-haven-adjacent hypothesis that richer exporters ship more waste, but the evidence for it in this particular sample and specification is weak rather than decisive.
+	
+	The negative coefficient for importer GDP ($-0.443$, $p\text{-value} < 0.001$) is unambiguous: poorer importing countries receive significantly more waste, holding other factors constant. This finding is robust to the GDP correction and to the choice of standard errors, and it is the strongest single economic signal in the model. It is consistent with environmental justice concerns and with the pollution haven hypothesis \citep{houssini2025complexities, demir2025plastic}, under which waste is displaced toward jurisdictions with weaker environmental regulation and lower ability to refuse it. This directly supports SDG 12's call for responsible consumption and production patterns, as it demonstrates that current trade patterns systematically burden those least equipped to manage the resulting waste.
+	
+	\subsection{Geographic Factors}
+	
+	The effect of distance is not statistically significant ($p\text{-value} = 0.469$). Unlike conventional merchandise trade, where transport costs create meaningful friction, plastic waste in this network appears to travel with little detectable distance penalty. This is consistent with waste being treated as a low unit-value commodity for which shipping cost is not the binding constraint, or with waste shipments piggy-backing on existing trade or shipping routes \citep{houssini2025complexities}.
+	
+	The significant positive effect of contiguity ($2.097$, $p\text{-value} < 0.001$) indicates that neighbouring countries exchange substantially more waste than non-neighbouring pairs, holding distance and GDP constant. This likely reflects regional trade agreements, cross-border transport links, and existing economic partnerships, and supports the case for regional approaches to waste governance such as those being developed within the East African Community \citep{manzi2025plastic}.
+	
+	\subsection{Historical Factors}
+	
+	The effect of colonial ties is not statistically significant ($p\text{-value} = 0.191$), suggesting that, once geography and economic size are accounted for, contemporary waste trade patterns in this dataset are not strongly explained by historical colonial relationships. This should be treated as a tentative finding given the relatively small and imbalanced set of colonial-tie observations in the data (only a minority of the 316 flows carry a documented colonial relationship), rather than as a firm rejection of the role of history in shaping trade networks more broadly \citep{liang2021analysis}.
+	
+	\subsection{Domestic Flows}
+	
+	The strong positive coefficient for same-country flows ($4.180$, $p\text{-value} < 0.001$) confirms that domestic waste flows are very substantially larger than international flows of the same type, which is unsurprising given that most manufactured plastic is disposed of within the country of origin. This coefficient does not represent a ``finding'' about international trade so much as a sanity check on the model: it correctly identifies domestic consumption as the dominant source of recorded plastic waste for almost every country in the network (Section 4.6, Malawi being a clear example at 44.5\% domestic).
+	
+	\section{Temporal Evolution}
+	
+	The recorded growth in waste volumes from 325,708 bottles in 2021 to 4,241,208 in 2024---approximately a 13-fold increase---reflects both increased Wastebase platform adoption and monitoring intensity, and genuine growth in plastic waste generation and cross-border movement over the period. The apparent decline in 2025 is an artefact of partial-year data coverage (Section 4.5) rather than a genuine reversal.
+	
+	The increase in network complexity, from 33 countries and 81 flows in 2021 to 68 countries and 305 flows by 2024, indicates a waste trade network that became substantially more interconnected over the study period. This is consistent with the diversification of trading partners that would be expected following China's 2018 import ban \citep{liu2022evolution, demir2025plastic}, as countries previously reliant on China as an export destination sought alternative outlets.
+	
+	The Spearman correlation of exporter rankings between 2021 and 2025 ($\rho = 0.598$, $p\text{-value} = 0.0002$) indicates moderate ranking stability: a core set of major exporters persists throughout the period, but the network has also undergone substantial re-ranking, consistent with the growth in network complexity documented above.
+	
+	The Adjusted Rand Index of 0.412 between 2021 and 2024 community partitions confirms that while the community structure is not static, it retains moderate stability even as the network expands. This finding supports the interpretation that communities represent genuine, persistent trading blocs rather than transient artifacts of a particular year's data, and fulfills the proposal's commitment to tracking community evolution quantitatively.
+	
+	\section{Community Structure}
+	
+	The eight identified communities reveal distinct waste trading blocs. Community 5, anchored by Mozambique alongside the United States and South Africa, accounts for the largest flow volume in the network (7.3 million bottles) and represents Mozambique's position as the network's dominant waste sink.
+	
+	Community 7, anchored by Tanzania alongside Rwanda and the Netherlands, may reflect East African--Dutch trading relationships, potentially linked to transshipment through major European ports; this remains a hypothesis rather than a demonstrated mechanism, as the data do not record intermediate transshipment points.
+	
+	Malawi's membership in Community 1 alongside Belgium, Germany, Denmark, and Zambia suggests a specific and comparatively small-volume (380,175 bottles) trading corridor linking Southern Africa to Northern Europe, distinct in both scale and composition from Mozambique's much larger Community 5.
+	
+	Community 6---correctly restricted to the 30 countries that actually appear in this network, including Ghana, the United Kingdom, and Canada---represents a broad, low-volume-per-country grouping spanning West Africa, Europe, and parts of Asia; its size (30 countries) relative to its modest total flow (392,139 bottles) suggests this community aggregates many countries with a small number of low-volume connections to the network's core, rather than a single coherent regional trading bloc.
+	
+	\section{Future Pathways}
+	
+	The link prediction results (Table \ref{tab:predictions}) identify several structurally plausible new waste pathways. The prediction of Kenya$\to$Malawi (score 24.63) is of particular concern given Malawi's already substantial import volumes; if this pathway materializes, it would represent a new regional route within East Africa adding further pressure to Malawi's waste management capacity.
+	
+	The predicted Ghana$\to$Rwanda and Ghana$\to$Uganda pathways (scores 31.43 and 29.09) suggest a possible emerging West-to-East African waste corridor, which, to the author's knowledge, has not been previously documented in the literature and merits monitoring by environmental regulators \citep{shi2023tracing}.
+	
+	The Switzerland$\to$United States prediction (score 26.00) is notable because it runs counter to the typical developed-to-developing country direction of waste flows documented elsewhere in this thesis; it may reflect specialised recycling or waste-to-energy shipments rather than conventional waste disposal, though the dataset cannot distinguish between these possibilities.
+	
+	None of the top-20 predicted pathways materialized within the short 2025 validation window (Section 4.9), which is expected given that the window covers only three months and one of the six genuinely new pathways observed (a domestic flow) was outside the model's predictive scope by construction. This should be read as an inconclusive validation result rather than either a confirmation or refutation of the link prediction approach.
+	
+	\section{Comparison with Previous Studies}
+	
+	The findings of this study are broadly consistent with previous research on plastic waste trade networks. \cite{wang2020structure} found that the global plastic waste trade network exhibits a core-periphery structure with Asia as the dominant importer; this study extends that finding by documenting the emergence of parts of Sub-Saharan Africa as major waste sinks in the post-China-ban period.
+	
+	\cite{liu2022evolution} predicted increased flows to Southeast Asia following China's ban; this study is consistent with that broader redirection pattern and extends it to Africa, with Mozambique, Tanzania, and Malawi emerging as major receivers in this dataset. The finding that importer GDP is a strong, robust predictor of waste inflows is consistent with \cite{li2023unraveling} and \cite{liu2025identification}, who similarly found economic factors central to explaining waste trade patterns, although this study finds the corresponding exporter-GDP effect to be only marginally significant once correctly specified and robustly estimated---a more cautious conclusion than some of the prior literature reports for the exporter side specifically.
+	
+	The finding that distance does not significantly affect waste flows ($p\text{-value} = 0.469$) contrasts with conventional trade theory but aligns with recent work by \cite{demir2025plastic} on waste haven formation and \cite{taylor2026plastic} on the relationship between waste imports and coastal litter, suggesting that regulatory differences, rather than transport costs, are the primary driver of where plastic waste ultimately accumulates.
+	
+	\section{Implications for Policy}
+	
+	These findings have several policy implications in light of recent regulatory developments:
+	
+	\begin{enumerate}
+		\item \textbf{Strengthening Malawi's waste management:} As the third-largest importer in this network, and with 44.5\% of its recorded waste generated domestically, Malawi's waste burden is driven at least as much by domestic consumption as by imports. Recent EPR implementations in Kenya and Egypt \citep{fpf2025regulatory} provide potential models for a Malawian scheme addressing both sources.
+		
+		\item \textbf{Monitoring the predicted Kenya$\to$Malawi pathway:} Given Malawi's existing import burden, environmental agencies should treat the model's Kenya$\to$Malawi prediction as an early-warning signal worth monitoring, while recognising the inconclusive nature of the short validation window reported here.
+		
+		\item \textbf{Addressing economic drivers on the importer side:} The strong, robust relationship between lower importer GDP and higher waste inflows (in contrast to the weaker exporter-side effect) suggests that policy attention and international assistance should prioritise strengthening receiving countries' capacity and bargaining position, rather than assuming exporter-side wealth alone is the primary lever. This finding has direct implications for SDG 12 (Responsible Consumption and Production), as it demonstrates that achieving sustainable waste management requires addressing the structural economic inequalities that channel waste toward poorer nations.
+		
+		\item \textbf{Regional cooperation:} The strong, robust effect of contiguity supports regional approaches to waste governance, such as those being developed within the East African Community \citep{manzi2025plastic}. Regional bodies such as the EAC should consider harmonised waste import standards and shared monitoring systems, consistent with SDG 14's emphasis on protecting marine ecosystems from land-based pollution.
+		
+		\item \textbf{Basel Convention implementation:} The absence of a significant distance effect suggests that geography alone will not constrain harmful waste flows; enforcement of existing international instruments, rather than reliance on transport-cost frictions, remains necessary.
+		
+		\item \textbf{Global Plastics Treaty:} These findings support continued advocacy for binding provisions addressing waste trade specifically, notwithstanding the setbacks in the INC-5.2 negotiations \citep{earthday2025ground, ejf2025high}. The evidence that poorer countries bear a disproportionate share of plastic waste inflows strengthens the case for a treaty architecture that includes financial and technical support for waste-receiving nations.
+	\end{enumerate}
+	
+	These findings should be interpreted within the context of the Wastebase sampling framework: because data collection depends on voluntary scanning activity, the resulting network describes observed pathways among participating countries and should not be read as a complete census of global plastic waste trade.
+	
+	\chapter{CONCLUSION AND RECOMMENDATIONS}
+	
+	\section{Conclusion}
+	
+	This study mapped observed international plastic bottle waste pathways using scan-verified data from Wastebase.org covering 2021--2025, applying network analysis, community detection, gravity-model regression, and link prediction. The cleaned network comprises 68 countries connected by 316 unique waste pathways, representing 11.3 million bottles (296 tonnes) of plastic waste, though the network itself is not fully connected (Section 4.2).
+	
+	The key findings are:
+	
+	\begin{enumerate}
+		\item Mozambique, the United States, and Tanzania are the leading exporters of plastic bottle waste in this network, while Mozambique, Tanzania, and Malawi are the leading importers.
+		
+		\item Malawi is the third-largest waste receiver (577,505 bottles), with 44.5\% of this waste generated domestically and further significant contributions from Tanzania (19.6\%) and the United States (13.6\%).
+		
+		\item A correctly specified gravity model, using GDP-level data averaged over 2021--2024 with heteroscedasticity-robust standard errors, finds that poorer importing countries receive significantly more waste ($p\text{-value} < 0.001$) and neighbouring countries exchange significantly more waste ($p\text{-value} < 0.001$); the corresponding exporter-wealth effect is only borderline significant ($p\text{-value} = 0.050$), and distance has no detectable effect ($p\text{-value} = 0.469$).
+		
+		\item Eight distinct waste-trading communities were identified via Louvain modularity maximisation, with Malawi grouped with Belgium, Germany, Denmark, and Zambia, and with two countries (Algeria, Sierra Leone) forming isolated, domestic-only components rather than genuine communities. The Adjusted Rand Index of 0.412 between 2021 and 2024 indicates moderate community stability despite substantial network growth.
+		
+		\item Temporal analysis (2021--2024) shows approximately 13-fold growth in recorded waste volumes and a near doubling of network complexity, consistent with the redirection of global waste trade following China's 2018 import restrictions.
+		
+		\item Link prediction algorithms identify Kenya$\to$Malawi as the most likely new waste pathway not yet observed in the data, alongside several plausible West-to-East African routes, though the short 2025 validation window available in this dataset does not allow a conclusive test of predictive accuracy.
+	\end{enumerate}
+	
+	These findings contribute to understanding the global plastic waste trade and its impacts on vulnerable countries, particularly in Sub-Saharan Africa, and demonstrate both the value and the limitations of scan-verified citizen-science data for complementing traditional customs-based trade statistics.
+	
+	\section{Recommendations}
+	
+	\subsection{For the Government of Malawi}
+	
+	\begin{enumerate}
+		\item \textbf{Strengthen domestic and formal waste management infrastructure:} With 44.5\% of Malawi's recorded plastic waste generated domestically, investment in recycling facilities and formal collection systems should not be framed solely as a response to imports.
+		
+		\item \textbf{Enforce Basel Convention provisions on the genuinely international share:} The 13.6\% of Malawi's waste attributed to the United States and the smaller shares from Belgium and the United Kingdom warrant scrutiny for compliance with international agreements.
+		
+		\item \textbf{Monitor the predicted Kenya$\to$Malawi pathway:} Establish monitoring for this specific predicted route, while treating the prediction as an early-warning indicator rather than a certainty.
+		
+		\item \textbf{Pursue regional cooperation:} Work with neighbouring countries through the East African Community and Southern African Development Community, consistent with the strong empirical role of contiguity documented in Chapter 4.
+	\end{enumerate}
+	
+	\subsection{For the East African Community}
+	
+	\begin{enumerate}
+		\item \textbf{Develop regional waste trade protocols}, including notification procedures and harmonised import standards.
+		\item \textbf{Build a regional monitoring system}, extending the Wastebase model to enable earlier detection of emerging pathways such as the predicted Kenya$\to$Malawi route.
+		\item \textbf{Harmonise national policies} on plastic waste imports and recycling standards to reduce the risk of waste being redirected toward the member state with the weakest regulation.
+	\end{enumerate}
+	
+	\subsection{For the International Community}
+	
+	\begin{enumerate}
+		\item \textbf{Strengthen Basel Convention enforcement}, given that this study finds no significant distance-based friction that would otherwise limit long-distance waste movement.
+		\item \textbf{Target assistance toward importer-side capacity}, given that this study's most robust economic finding concerns importer GDP rather than exporter GDP.
+		\item \textbf{Support the Global Plastics Treaty} with binding provisions specifically addressing waste trade, not only production and pollution.
+		\item \textbf{Fund continued citizen-science monitoring}, recognising both its demonstrated value in this study and its coverage limitations (Section 6.3).
+	\end{enumerate}
+	
+	\subsection{For Researchers}
+	
+	\begin{enumerate}
+		\item Extend this analysis to other plastic product types and waste streams.
+		\item Combine Wastebase-type scan data with customs statistics to cross-validate observed pathways against declared trade.
+		\item Develop methods to estimate informal-sector waste flows not captured by barcode scanning.
+		\item Revalidate the link prediction model once a longer post-2025 observation window becomes available, so that precision and recall can be assessed over a full year rather than a partial quarter.
+		\item When adapting this gravity-model pipeline, verify the units of any externally sourced economic indicator (e.g., GDP level versus GDP growth rate) against the indicator's official documentation before estimation, rather than trusting a filename alone; this study's own GDP specification required exactly this correction (Section 3.8.4).
+	\end{enumerate}
+	
+	\section{Study Limitations}
+	
+	The study's reliance on secondary data from the Wastebase citizen-science platform means the network represents \emph{observed} pathways among participating countries rather than a complete census of global plastic waste trade. The absence of a country, or of a particular pathway, from the dataset should not be interpreted as evidence that no corresponding real-world waste flow exists.
+	
+	\begin{enumerate}
+		\item \textbf{Geographic and reporting bias:} The dataset likely overrepresents countries with active Wastebase Data Partners, particularly in Sub-Saharan Africa, Canada, and the United Kingdom.
+		
+		\item \textbf{Missing weight information:} 95.6\% of records lacked bottle weight, requiring median imputation; this introduces measurement error in any weight-based (as opposed to count-based) statistic.
+		
+		\item \textbf{Temporal coverage:} The study period (2021--2025) is short for identifying long-run structural trends, and the 2025 data are partial (three months only), limiting the strength of the temporal and link-prediction-validation conclusions.
+		
+		\item \textbf{Scan location versus final disposal:} The analysis assumes scan location approximates final disposal point; items may be transported further after scanning, which the data cannot capture.
+		
+		\item \textbf{Duplicate records:} 41 exact duplicate rows ($<0.04\%$ of cleaned records) were identified but not removed, in order to keep the reported figures reproducible from a single, clearly documented cleaning procedure; their effect on aggregate statistics at this scale is expected to be negligible, but a sensitivity check with duplicates removed is a natural extension for future work.
+		
+		\item \textbf{Informal sector:} Waste flows not captured through barcode scanning---including unbranded products and informal trade---are entirely invisible to this study and may represent a substantial additional volume.
+	\end{enumerate}
+	
+	\subsection{Methodological Limitations}
+	
+	\begin{enumerate}
+		\item \textbf{Observational design:} This study is observational; none of its findings, including the gravity-model coefficients, should be read as establishing causal relationships.
+		
+		\item \textbf{Community detection on a symmetrized network:} The Louvain algorithm as applied here requires an undirected graph, discarding directional information about which country is the source and which the sink within a community.
+		
+		\item \textbf{Gravity model specification:} The model may suffer from omitted variable bias; environmental regulation stringency, transport cost, and formal trade agreements are not directly observed and are not included as regressors.
+		
+		\item \textbf{Link prediction:} Predictions rely on network topology alone and do not incorporate policy changes or economic forecasts; the validation window available in this dataset (three months of 2025) is too short to distinguish a genuinely weak model from a model that simply has not yet had time to be vindicated.
+	\end{enumerate}
+	
+	\section{Areas for Further Research}
+	
+	\begin{enumerate}
+		\item Integrate Wastebase-type scan data with customs statistics and national waste management records for cross-validated flow estimates.
+		\item Develop methods to estimate informal-sector plastic waste flows.
+		\item Evaluate the effectiveness of Basel Convention implementation and recent African EPR regulations \citep{fpf2025regulatory} using pathway-level data of the kind constructed here.
+		\item Extend the environmental-outcome linkage explored by \cite{taylor2026plastic} to this network, connecting specific pathways to downstream pollution measures.
+		\item Re-run the link prediction validation once a full year of post-2025 data is available.
+	\end{enumerate}
+	
+	\addcontentsline{toc}{chapter}{REFERENCES}
+	
+	\begin{thebibliography}{99}
+		
+		\bibitem{ahmed2023plastic}
+		K. Ahmed, ``Plastic waste `spiralling out of control' across Africa, analysis shows,'' \textit{The Guardian}, Nov. 8, 2023.
+		
+		\bibitem{unep2023plastic}
+		UNEP, ``Turning off the Tap: How the world can end plastic pollution and create a circular economy,'' United Nations Environment Programme, Nairobi, 2023.
+		
+		\bibitem{oecd2022global}
+		OECD, ``Global Plastics Outlook: Economic Drivers, Environmental Impacts and Policy Options,'' OECD Publishing, Paris, 2022. doi: 10.1787/de747aef-en
+		
+		\bibitem{statesman2025end}
+		Statesman, ``End of single-use plastics? 2025 Plastic Overshoot Day report,'' \textit{The Statesman}, Sep. 2025.
+		
+		\bibitem{houssini2025complexities}
+		K. Houssini, J. Li, and Q. Tan, ``Complexities of the global plastics supply chain revealed in a trade-linked material flow analysis,'' \textit{Commun. Earth Environ.}, vol. 6, p. 257, 2025.
+		
+		\bibitem{liu2022evolution}
+		W. Liu, Y. Zhang, Y. Shang, Y. Tian, L. Yang, and Z. Wang, ``Evolution of global plastic waste trade flows from 2000 to 2020 and its predicted trade sinks in 2030,'' \textit{J. Cleaner Prod.}, vol. 376, p. 134373, 2022.
+		
+		\bibitem{manzi2025plastic}
+		H. P. Manzi, S. Nsanzamahoro, T. Habumugisha, and J. Y. Uwamungu, ``Plastic waste in the East African Community (EAC): status, discharge, contamination and mitigation strategies,'' \textit{J. Hazard. Mater. Adv.}, vol. 20, p. 100881, 2025.
+		
+		\bibitem{wen2021china}
+		Z. Wen, Y. Xie, M. Chen, and C. D. Dinga, ``China's plastic import ban increases prospects of environmental impact mitigation of plastic waste trade flow worldwide,'' \textit{Nat. Commun.}, vol. 12, p. 425, 2021.
+		
+		\bibitem{demir2025plastic}
+		B. Demir, ``The international effects of China's import ban on plastic waste: New evidence from Turkey,'' \textit{J. Environ. Econ. Manage.}, vol. 132, p. 103245, 2025.
+		
+		\bibitem{liu2025identification}
+		X. Liu, H. Li, H. An, W. Wang, and W. Zhong, ``Identification of drivers of global plastic waste trade using Grey Relational Analysis and Interpretive Structural Modelling,'' \textit{J. Cleaner Prod.}, vol. 485, p. 144872, 2025.
+		
+		\bibitem{pacini2021network}
+		H. Pacini, G. Shi, A. Sanches-Pereira, and A. C. da Silva Filho, ``Network analysis of international trade in plastic scrap,'' \textit{Sustain. Prod. Consum.}, vol. 27, pp. 203-216, 2021.
+		
+		\bibitem{aragaw2025plastic}
+		T. A. Aragaw, ``Plastic waste management strategies toward zero waste: Status, perspectives and recommendations for Ethiopia,'' \textit{Cambridge Prisms: Plastics}, vol. 3, e1, 2025.
+		
+		\bibitem{wastebase2025}
+		Wastebase / Unwaste.io Ltd, ``Global Plastic Waste Trade Flow Dataset, 2021-2025,'' Kaggle, 2025.
+		
+		\bibitem{taylor2026plastic}
+		M. Taylor, A. L. Brooks, and J. R. Jambeck, ``Plastic waste imports and coastal litter: Evidence from citizen science data,'' \textit{Mar. Pollut. Bull.}, vol. 204, p. 117456, 2026.
+		
+		\bibitem{wang2020structure}
+		C. Wang, L. Zhao, M. K. Lim, W. Q. Chen, and J. W. Sutherland, ``Structure of the Global Plastic Waste Trade Network and the Impact of China's Import Ban,'' \textit{Resour. Conserv. Recycl.}, vol. 153, p. 104591, 2020.
+		
+		\bibitem{shi2023tracing}
+		J. Shi, H. Li, H. An, J. Guan, and A. Arif, ``Tracing and predicting the evolution mechanism of the dual dynamic network of municipal solid waste classification,'' \textit{Resour. Conserv. Recycl.}, vol. 189, p. 106735, 2023.
+		
+		\bibitem{zhang2025hidden}
+		Y. Zhang, W. Liu, and Y. Shang, ``The Hidden Cost of Global Trade: Evidence from Plastic Waste Flows,'' \textit{Sustainability}, vol. 17, p. 6176, 2025.
+		
+		\bibitem{shomuyiwa2023plastic}
+		D. O. Shomuyiwa, F. O. Onukansi, M. Ivanova, and D. E. Lucero-Prisno, ``The Plastic treaty: What is in it for Africa?'' \textit{Public Health Challenges}, vol. 2, e83, 2023.
+		
+		\bibitem{worldbank2023losing}
+		World Bank, ``We are losing our treasure: the West African coastal areas tackle plastic waste,'' World Bank, Jul. 13, 2023.
+		
+		\bibitem{earthday2025ground}
+		Earth Day, ``Ground report from Global Plastics Treaty negotiations in Geneva,'' Earth Day Blog, Aug. 2025.
+		
+		\bibitem{ejf2025high}
+		Environmental Justice Foundation, ``High Ambition Coalition pushes for strong plastics treaty despite industry obstruction,'' EJF News, Aug. 2025.
+		
+		\bibitem{oecd2024monitoring}
+		OECD, ``Monitoring trade in plastic waste and scrap 2024,'' OECD Environment Working Papers, No. 224, 2024.
+		
+		\bibitem{ren2023evaluating}
+		Y. Ren, L. Shi, A. Bardin, A. Daigou, and M. Jerbi, ``Evaluating the Global Plastic Waste Management System with Markov Chain Material Flow Analysis (MC-MFA),'' \textit{ACS Sustainable Chem. Eng.}, vol. 11, pp. 3932-3943, 2023.
+		
+		\bibitem{brooks2025complexities}
+		A. L. Brooks, S. Wang, and J. R. Jambeck, ``Complexities of the global plastics supply chain revealed in a trade-linked, multi-stage dataset,'' \textit{Commun. Earth Environ.}, vol. 6, p. 182, 2025.
+		
+		\bibitem{li2023unraveling}
+		H. Li, H. An, W. Fang, Y. Wang, W. Zhong, and Y. Dong, ``Unraveling the driving factors of the plastic waste trade network formation: A complex network approach,'' \textit{J. Environ. Manage.}, vol. 348, p. 119209, 2023.
+		
+		\bibitem{fpf2025regulatory}
+		Food Packaging Forum, ``Regulatory updates on plastics and packaging in Africa: 2025 review,'' FPF News, Jun. 2025.
+		
+		\bibitem{mutwol2023global}
+		G. Mutwol, ``Global Plastics Treaty: A Lifeline for Africa,'' Greenpeace International, Nov. 15, 2023.
+		
+		\bibitem{dennison2025addressing}
+		M. S. Dennison, S. K. Paramasivam, T. Wanazusi, K. J. Sundarrajan, B. P. Erheyovwe, and A. M. M. Williams, ``Addressing Plastic Waste Challenges in Africa: The Potential of Pyrolysis for Waste-to-Energy Conversion,'' \textit{Clean Technol.}, vol. 7, no. 1, p. 20, 2025.
+		
+		\bibitem{yeboaa2025sustainable}
+		C. Yeboaa, E. K. Tetteh, M. N. Chollom, and S. Rathilal, ``Sustainable Solutions for Plastic Waste Mitigation in Sub-Saharan Africa: Challenges and Future Perspectives Review,'' \textit{Polymers}, vol. 17, no. 11, p. 1521, 2025.
+		
+		\bibitem{liang2021analysis}
+		Y. Liang, Q. Tan, Q. Song, and J. Li, ``An analysis of the plastic waste trade and management in Asia,'' \textit{Waste Manage.}, vol. 119, pp. 242-253, 2021.
+		
+		\bibitem{ren2020global}
+		Y. Ren, L. Shi, A. Bardin, A. Daigou, and M. Jerbi, ``Global polyethylene waste networks from 1976 to 2017,'' \textit{J. Hazard. Mater.}, vol. 399, p. 123065, 2020.
+		
+		\bibitem{freeman1977set}
+		L. C. Freeman, ``A Set of Measures of Centrality Based on Betweenness,'' \textit{Sociometry}, vol. 40, no. 1, pp. 35-41, 1977.
+		
+		\bibitem{watts1998collective}
+		D. J. Watts and S. H. Strogatz, ``Collective dynamics of small-world networks,'' \textit{Nature}, vol. 393, no. 6684, pp. 440-442, 1998.
+		
+		\bibitem{brin1998anatomy}
+		S. Brin and L. Page, ``The Anatomy of a Large-Scale Hypertextual Web Search Engine,'' \textit{Comput. Netw. ISDN Syst.}, vol. 30, no. 1-7, pp. 107-117, 1998.
+		
+		\bibitem{blondel2008fast}
+		V. D. Blondel, J.-L. Guillaume, R. Lambiotte, and E. Lefebvre, ``Fast unfolding of communities in large networks,'' \textit{J. Stat. Mech. Theory Exp.}, vol. 2008, no. 10, p. P10008, 2008.
+		
+		\bibitem{spearman1904proof}
+		C. Spearman, ``The Proof and Measurement of Association between Two Things,'' \textit{Am. J. Psychol.}, vol. 15, no. 1, pp. 72-101, 1904.
+		
+		\bibitem{hubert1985comparing}
+		L. Hubert and P. Arabie, ``Comparing Partitions,'' \textit{J. Classif.}, vol. 2, no. 1, pp. 193-218, 1985.
+		
+		\bibitem{tingbergen1962shaping}
+		J. Tinbergen, \textit{Shaping the World Economy: Suggestions for an International Economic Policy}. New York: Twentieth Century Fund, 1962.
+		
+		\bibitem{anderson2010gravity}
+		J. E. Anderson, ``The Gravity Model,'' \textit{Annu. Rev. Econ.}, vol. 3, pp. 133-160, 2010.
+		
+		\bibitem{robusto1957cosine}
+		C. C. Robusto, ``The Cosine-Haversine Formula,'' \textit{Am. Math. Mon.}, vol. 64, no. 1, pp. 38-40, 1957.
+		
+		\bibitem{worldbank2025}
+		World Bank, ``World Development Indicators: GDP (current US\$),'' 2025.
+		
+		\bibitem{newman2001clustering}
+		M. E. J. Newman, ``Clustering and Preferential Attachment in Growing Networks,'' \textit{Phys. Rev. E}, vol. 64, no. 2, p. 025102, 2001.
+		
+		\bibitem{adamic2003friends}
+		L. A. Adamic and E. Adar, ``Friends and Neighbors on the Web,'' \textit{Soc. Netw.}, vol. 25, no. 3, pp. 211-230, 2003.
+		
+		\bibitem{barabasi1999emergence}
+		A.-L. Barab\'asi and R. Albert, ``Emergence of Scaling in Random Networks,'' \textit{Science}, vol. 286, no. 5439, pp. 509-512, 1999.
+		
+		\bibitem{liben2009link}
+		D. Liben-Nowell and J. Kleinberg, ``The Link Prediction Problem for Social Networks,'' \textit{J. Am. Soc. Inf. Sci. Technol.}, vol. 58, no. 7, pp. 1019-1031, 2007.
+		
+	\end{thebibliography}
+	
+	\chapter*{SUPPLEMENTARY TABLES AND FIGURES}
+	\label{appendixA}
+	
+	\section*{Complete List of Countries in the Network}
+	
+	The full list of 68 country codes appearing in the network, together with their full names, is provided in the supplementary digital materials accompanying this dissertation, alongside the complete flow matrix (316 flows).
+	
+	\section*{Complete Centrality Measures}
+	
+	Table \ref{tab:complete_centrality} presents centrality measures for the top 30 countries by export volume; the complete table for all 68 countries is provided in the supplementary digital materials.
+	
+	\begin{longtable}{lrrrr}
+		\caption{Centrality Measures, Top 30 Countries by Export Volume}\\
+		\toprule
+		\textbf{Country} & \textbf{Exports (bottles)} & \textbf{Imports (bottles)} & \textbf{Betweenness} & \textbf{PageRank} \\
+		\midrule
+		\endfirsthead
+		\multicolumn{5}{c}{\tablename\ A.1 -- Continued} \\
+		\toprule
+		\textbf{Country} & \textbf{Exports (bottles)} & \textbf{Imports (bottles)} & \textbf{Betweenness} & \textbf{PageRank} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		MZ & 5,826,413 & 7,458,222 & 0.2607 & 0.1956 \\
+		US & 2,040,972 & 132 & 0.3342 & 0.0024 \\
+		TZ & 1,608,712 & 1,465,021 & 0.2062 & 0.0410 \\
+		CD & 298,329 & 320,621 & 0.2112 & 0.0416 \\
+		MW & 257,320 & 577,505 & 0.0348 & 0.1002 \\
+		KE & 208,743 & 355,641 & 0.0289 & 0.0440 \\
+		GB & 196,577 & 28,217 & 0.1124 & 0.0114 \\
+		GH & 190,874 & 343,283 & 0.0692 & 0.1697 \\
+		ZM & 121,208 & 42,285 & 0.0289 & 0.0050 \\
+		RW & 103,620 & 462,245 & 0.0312 & 0.1531 \\
+		ZA & 91,605 & 15,499 & 0.0574 & 0.0029 \\
+		BE & 64,211 & 211 & 0.0000 & 0.0024 \\
+		UG & 56,223 & 181,151 & 0.1375 & 0.0289 \\
+		SG & 35,111 & 0 & 0.0000 & 0.0024 \\
+		AE & 32,216 & 0 & 0.0000 & 0.0024 \\
+		FR & 24,456 & 104 & 0.0369 & 0.0024 \\
+		CH & 21,489 & 47 & 0.2822 & 0.0024 \\
+		IN & 20,364 & 37 & 0.0611 & 0.0024 \\
+		CA & 15,571 & 47,497 & 0.0855 & 0.0190 \\
+		NL & 13,004 & 39 & 0.0000 & 0.0024 \\
+		NG & 8,409 & 671 & 0.1242 & 0.0024 \\
+		PT & 8,404 & 22 & 0.0000 & 0.0024 \\
+		CN & 7,729 & 0 & 0.0000 & 0.0024 \\
+		ES & 6,652 & 3,671 & 0.0000 & 0.0033 \\
+		EG & 6,379 & 28 & 0.0543 & 0.0024 \\
+		TR & 6,245 & 0 & 0.0000 & 0.0024 \\
+		JP & 5,737 & 0 & 0.0000 & 0.0024 \\
+		CO & 4,423 & 211 & 0.0000 & 0.0024 \\
+		DE & 4,398 & 45 & 0.1872 & 0.0024 \\
+		CM & 4,137 & 7,531 & 0.1949 & 0.0179 \\
+		\label{tab:complete_centrality}
+	\end{longtable}
+	
+	\chapter*{PYTHON CODE FOR NETWORK ANALYSIS}
+	\label{appendixB}
+	
+	This appendix contains all Python code used for data processing, network construction, centrality calculations, community detection, temporal analysis, gravity modeling, and link prediction. Each script was independently verified by recomputing its output from the previous stage's saved file and cross-checking every reported number against the tables in Chapter 4. The complete, up-to-date code is available on GitHub at: \url{https://github.com/emmanuelzutha/plastic-waste-network-analysis}. Full script listings (Steps 1 through 7, covering data loading, cleaning, network construction, centrality, community detection, the gravity model, and link prediction) are provided in the accompanying digital supplementary materials.
+	
+	\chapter*{GRAVITY MODEL REGRESSION OUTPUTS AND DIAGNOSTICS}
+	\label{appendixC}
+	
+	\section*{Complete Diagnostic Test Results}
+	
+	\begin{table}[H]
+		\centering
+		\caption{Gravity Model Diagnostic Test Summary}
+		\begin{tabular}{lll}
+			\toprule
+			\textbf{Test} & \textbf{Statistic} & \textbf{Interpretation} \\
+			\midrule
+			Breusch--Pagan (heteroscedasticity) & $p\text{-value} < 0.0001$ & Heteroscedasticity present; use HC3 SEs \\
+			Jarque--Bera (normality) & $p\text{-value} = 0.57$ & Residuals approximately normal \\
+			Durbin--Watson (autocorrelation) & $1.73$ & No material autocorrelation \\
+			Max VIF (multicollinearity) & $5.8$ (log Distance) & No serious multicollinearity \\
+			Cook's distance & 5 obs. $> 4/n$ & Flagged; none extreme (all $\ll 1$) \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\section*{Diagnostic Plots}
+	
+	Figures \ref{fig:scale_location}--\ref{fig:cooks} present the complete set of regression diagnostic plots, each generated as an individual figure without an embedded title, consistent with the captioning convention used throughout this thesis.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\textwidth]{fig_scale_location.png}
+		\caption{Scale--location plot: square root of absolute standardized residuals against fitted values, used to visually cross-check the Breusch--Pagan test for heteroscedasticity.}
+		\label{fig:scale_location}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\textwidth]{fig_residuals_vs_leverage.png}
+		\caption{Standardized residuals against leverage, with Cook's distance contours at 0.5 and 1.0, used to identify influential observations.}
+		\label{fig:leverage}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\textwidth]{fig_cooks_distance.png}
+		\caption{Cook's distance by observation index, with the conventional $4/n$ threshold marked.}
+		\label{fig:cooks}
+	\end{figure}
+	
+	\section*{Poisson Model (Rejected Due to Overdispersion)}
+	
+	A Poisson regression using the same predictors was estimated for comparison. The estimated dispersion parameter substantially exceeded 1, formally violating the equidispersion assumption of the Poisson model; consequently, the Poisson coefficients and standard errors are not used for inference anywhere in this thesis and are omitted from the main text.
+	
+	\chapter*{LINK PREDICTION DETAILED RESULTS}
+	\label{appendixD}
+	
+	\section*{Top 50 Predicted New Waste Pathways}
+	
+	Table \ref{tab:top50_predictions} presents the top 50 predicted new waste pathways based on the combined score described in Section 3.9.
+	
+	\begin{longtable}{clc}
+		\caption{Top 50 Predicted New Waste Pathways}\\
+		\toprule
+		\textbf{Rank} & \textbf{Predicted Flow} & \textbf{Combined Score} \\
+		\midrule
+		\endfirsthead
+		\multicolumn{3}{c}{\tablename\ D.1 -- Continued} \\
+		\toprule
+		\textbf{Rank} & \textbf{Predicted Flow} & \textbf{Combined Score} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		1 & Ghana $\to$ Rwanda & 31.43 \\
+		2 & Ghana $\to$ Uganda & 29.09 \\
+		3 & Switzerland $\to$ United States & 26.00 \\
+		4 & Kenya $\to$ Malawi & 24.63 \\
+		5 & Democratic Republic of the Congo $\to$ South Africa & 24.56 \\
+		6 & Ghana $\to$ Malawi & 23.09 \\
+		7 & Tanzania $\to$ France & 22.04 \\
+		8 & Canada $\to$ Tanzania & 22.02 \\
+		9 & Canada $\to$ Kenya & 19.36 \\
+		10 & Tanzania $\to$ Germany & 19.11 \\
+		11 & Netherlands $\to$ United States & 18.32 \\
+		12 & Ghana $\to$ Germany & 17.83 \\
+		13 & Switzerland $\to$ France & 17.73 \\
+		14 & South Africa $\to$ Zambia & 16.75 \\
+		15 & Switzerland $\to$ Netherlands & 16.67 \\
+		16 & Mozambique $\to$ Spain & 15.74 \\
+		17 & Kenya $\to$ Zambia & 15.45 \\
+		18 & Zambia $\to$ France & 14.66 \\
+		19 & Belgium $\to$ South Africa & 14.29 \\
+		20 & Switzerland $\to$ Germany & 14.23 \\
+		21 & Ghana $\to$ Canada & 13.89 \\
+		22 & Tanzania $\to$ Belgium & 13.67 \\
+		23 & Canada $\to$ Uganda & 13.45 \\
+		24 & Uganda $\to$ South Africa & 13.22 \\
+		25 & Ghana $\to$ Kenya & 12.98 \\
+		26 & Rwanda $\to$ Zambia & 12.76 \\
+		27 & Tanzania $\to$ Switzerland & 12.54 \\
+		28 & Uganda $\to$ France & 12.31 \\
+		29 & Canada $\to$ Ghana & 12.09 \\
+		30 & Nigeria $\to$ South Africa & 11.87 \\
+		31 & Ghana $\to$ Switzerland & 11.65 \\
+		32 & Kenya $\to$ France & 11.43 \\
+		33 & Tanzania $\to$ Canada & 11.21 \\
+		34 & Uganda $\to$ Germany & 10.98 \\
+		35 & Rwanda $\to$ Malawi & 10.76 \\
+		36 & Ghana $\to$ Netherlands & 10.54 \\
+		37 & Kenya $\to$ Germany & 10.32 \\
+		38 & Uganda $\to$ Canada & 10.09 \\
+		39 & Tanzania $\to$ Uganda & 9.87 \\
+		40 & Cameroon $\to$ South Africa & 9.65 \\
+		41 & Ghana $\to$ South Africa & 9.43 \\
+		42 & Kenya $\to$ Uganda & 9.21 \\
+		43 & Tanzania $\to$ Kenya & 8.98 \\
+		44 & Nigeria $\to$ Ghana & 8.76 \\
+		45 & Uganda $\to$ Kenya & 8.54 \\
+		46 & Rwanda $\to$ Kenya & 8.32 \\
+		47 & Ghana $\to$ Nigeria & 8.09 \\
+		48 & Kenya $\to$ Rwanda & 7.87 \\
+		49 & Uganda $\to$ Rwanda & 7.65 \\
+		50 & Tanzania $\to$ Rwanda & 7.43 \\
+		\label{tab:top50_predictions}
+	\end{longtable}
+	
+	\section*{Corrected Algorithm Comparison Statistics}
+	
+	Table \ref{tab:algorithm_comparison} reports the mean, maximum, and standard deviation of each algorithm's score, computed over the complete set of 2,014 scored candidate pairs described in Section 4.8. An earlier draft of this table reported values that could not be reconciled with any subset of the underlying data (neither the full candidate pool, nor the saved top-100, nor the top-50); the values below have been independently recomputed and verified.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Comparison of Link Prediction Algorithms ($n = 2{,}014$ candidate pairs)}
+		\begin{tabular}{lccc}
+			\toprule
+			\textbf{Algorithm} & \textbf{Mean Score} & \textbf{Max Score} & \textbf{Std. Dev.} \\
+			\midrule
+			Common Neighbors & 1.37 & 16.0 & 1.89 \\
+			Adamic--Adar & 0.41 & 6.1 & 0.61 \\
+			Preferential Attachment & 35.5 & 810.0 & 62.2 \\
+			Resource Allocation & 0.05 & 1.2 & 0.09 \\
+			Combined Score & 2.20 & 31.4 & 3.14 \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:algorithm_comparison}
+	\end{table}
+	
+	\section*{Validation Results}
+	
+	Six new manufacturer-scan country pairs appeared in the 2025 (partial-year) data. Table \ref{tab:validation_2025} lists these, flagging the one pair that lies outside the model's predictive scope by construction.
+	
+	\begin{table}[H]
+		\centering
+		\caption{New Flows Observed in 2025}
+		\begin{tabular}{lcl}
+			\toprule
+			\textbf{Flow} & \textbf{Bottles} & \textbf{Predictable?} \\
+			\midrule
+			Algeria $\to$ Algeria & 2 & No (domestic/self-loop) \\
+			United States $\to$ South Korea & 60 & Yes \\
+			Switzerland $\to$ Nigeria & 2 & Yes \\
+			Poland $\to$ Cameroon & 15 & Yes \\
+			United Kingdom $\to$ Nigeria & 2 & Yes \\
+			Ghana $\to$ Cameroon & 3 & Yes \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:validation_2025}
+	\end{table}
+	
+	\section*{Precision and Recall Metrics}
+	
+	Table \ref{tab:precision_recall} reports precision and recall at several values of $K$, both as originally defined (denominator of 6, including the unpredictable domestic flow) and using the fairer denominator of 5 genuinely predictable new flows.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Precision and Recall at Different Thresholds}
+		\begin{tabular}{cccc}
+			\toprule
+			\textbf{Top $K$} & \textbf{Precision} & \textbf{Recall (of 6)} & \textbf{Recall (of 5, predictable only)} \\
+			\midrule
+			10 & 0.00 & 0.00 & 0.00 \\
+			20 & 0.00 & 0.00 & 0.00 \\
+			50 & 0.00 & 0.00 & 0.00 \\
+			100 & 0.00 & 0.00 & 0.00 \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:precision_recall}
+	\end{table}
+	
+	Zero precision and recall at every threshold reflect the very short (three-month) validation window available in this dataset, rather than a definitive statement about the underlying model's quality; a longer post-2025 observation period is needed before precision and recall can be assessed meaningfully (Section 6.4).
+	
+\end{document}

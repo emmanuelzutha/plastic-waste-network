@@ -1,0 +1,1980 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gexf xmlns="http://www.gexf.net/1.2draft" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gexf.net/1.2draft http://www.gexf.net/1.2draft/gexf.xsd" version="1.2">
+  <meta lastmodifieddate="2026-07-05">
+    <creator>NetworkX 3.6.1</creator>
+  </meta>
+  <graph defaultedgetype="directed" mode="static" name="">
+    <attributes mode="static" class="edge">
+      <attribute id="0" title="bottles" type="long" />
+      <attribute id="1" title="tonnes" type="double" />
+    </attributes>
+    <nodes>
+      <node id="AE" label="AE" />
+      <node id="CA" label="CA" />
+      <node id="GH" label="GH" />
+      <node id="KE" label="KE" />
+      <node id="MZ" label="MZ" />
+      <node id="RW" label="RW" />
+      <node id="TZ" label="TZ" />
+      <node id="AO" label="AO" />
+      <node id="CD" label="CD" />
+      <node id="GB" label="GB" />
+      <node id="UG" label="UG" />
+      <node id="AR" label="AR" />
+      <node id="AT" label="AT" />
+      <node id="AU" label="AU" />
+      <node id="BD" label="BD" />
+      <node id="BE" label="BE" />
+      <node id="MW" label="MW" />
+      <node id="BM" label="BM" />
+      <node id="BR" label="BR" />
+      <node id="GM" label="GM" />
+      <node id="IN" label="IN" />
+      <node id="CH" label="CH" />
+      <node id="EG" label="EG" />
+      <node id="ES" label="ES" />
+      <node id="NG" label="NG" />
+      <node id="ZA" label="ZA" />
+      <node id="CI" label="CI" />
+      <node id="CM" label="CM" />
+      <node id="CN" label="CN" />
+      <node id="CO" label="CO" />
+      <node id="CY" label="CY" />
+      <node id="DE" label="DE" />
+      <node id="ZM" label="ZM" />
+      <node id="DK" label="DK" />
+      <node id="DZ" label="DZ" />
+      <node id="FR" label="FR" />
+      <node id="ID" label="ID" />
+      <node id="IE" label="IE" />
+      <node id="PT" label="PT" />
+      <node id="QA" label="QA" />
+      <node id="GR" label="GR" />
+      <node id="JP" label="JP" />
+      <node id="KM" label="KM" />
+      <node id="KR" label="KR" />
+      <node id="KW" label="KW" />
+      <node id="LR" label="LR" />
+      <node id="LS" label="LS" />
+      <node id="LT" label="LT" />
+      <node id="LU" label="LU" />
+      <node id="MT" label="MT" />
+      <node id="MY" label="MY" />
+      <node id="NL" label="NL" />
+      <node id="PL" label="PL" />
+      <node id="RU" label="RU" />
+      <node id="SA" label="SA" />
+      <node id="SG" label="SG" />
+      <node id="SL" label="SL" />
+      <node id="SN" label="SN" />
+      <node id="TH" label="TH" />
+      <node id="TR" label="TR" />
+      <node id="UA" label="UA" />
+      <node id="US" label="US" />
+      <node id="CL" label="CL" />
+      <node id="HU" label="HU" />
+      <node id="PH" label="PH" />
+      <node id="VN" label="VN" />
+      <node id="SZ" label="SZ" />
+      <node id="ZW" label="ZW" />
+    </nodes>
+    <edges>
+      <edge source="AE" target="CA" id="0" weight="4">
+        <attvalues>
+          <attvalue for="0" value="4" />
+          <attvalue for="1" value="9.6e-05" />
+        </attvalues>
+      </edge>
+      <edge source="AE" target="GH" id="1" weight="240">
+        <attvalues>
+          <attvalue for="0" value="240" />
+          <attvalue for="1" value="0.00576" />
+        </attvalues>
+      </edge>
+      <edge source="AE" target="KE" id="2" weight="694">
+        <attvalues>
+          <attvalue for="0" value="694" />
+          <attvalue for="1" value="0.016656" />
+        </attvalues>
+      </edge>
+      <edge source="AE" target="MZ" id="3" weight="28458">
+        <attvalues>
+          <attvalue for="0" value="28458" />
+          <attvalue for="1" value="0.682992" />
+        </attvalues>
+      </edge>
+      <edge source="AE" target="RW" id="4" weight="552">
+        <attvalues>
+          <attvalue for="0" value="552" />
+          <attvalue for="1" value="0.013248000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="AE" target="TZ" id="5" weight="2268">
+        <attvalues>
+          <attvalue for="0" value="2268" />
+          <attvalue for="1" value="0.054432" />
+        </attvalues>
+      </edge>
+      <edge source="CA" target="CA" id="6" weight="12920">
+        <attvalues>
+          <attvalue for="0" value="12920" />
+          <attvalue for="1" value="0.31008" />
+        </attvalues>
+      </edge>
+      <edge source="CA" target="CD" id="7" weight="22">
+        <attvalues>
+          <attvalue for="0" value="22" />
+          <attvalue for="1" value="0.000528" />
+        </attvalues>
+      </edge>
+      <edge source="CA" target="GB" id="8" weight="26">
+        <attvalues>
+          <attvalue for="0" value="26" />
+          <attvalue for="1" value="0.000624" />
+        </attvalues>
+      </edge>
+      <edge source="CA" target="GH" id="9" weight="1150">
+        <attvalues>
+          <attvalue for="0" value="1150" />
+          <attvalue for="1" value="0.0276" />
+        </attvalues>
+      </edge>
+      <edge source="CA" target="GM" id="10" weight="5">
+        <attvalues>
+          <attvalue for="0" value="5" />
+          <attvalue for="1" value="0.00012" />
+        </attvalues>
+      </edge>
+      <edge source="CA" target="RW" id="11" weight="1360">
+        <attvalues>
+          <attvalue for="0" value="1360" />
+          <attvalue for="1" value="0.03264" />
+        </attvalues>
+      </edge>
+      <edge source="CA" target="UG" id="12" weight="88">
+        <attvalues>
+          <attvalue for="0" value="88" />
+          <attvalue for="1" value="0.002112" />
+        </attvalues>
+      </edge>
+      <edge source="GH" target="CD" id="13" weight="327">
+        <attvalues>
+          <attvalue for="0" value="327" />
+          <attvalue for="1" value="0.007848" />
+        </attvalues>
+      </edge>
+      <edge source="GH" target="CM" id="14" weight="3">
+        <attvalues>
+          <attvalue for="0" value="3" />
+          <attvalue for="1" value="7.2e-05" />
+        </attvalues>
+      </edge>
+      <edge source="GH" target="FR" id="15" weight="8">
+        <attvalues>
+          <attvalue for="0" value="8" />
+          <attvalue for="1" value="0.000192" />
+        </attvalues>
+      </edge>
+      <edge source="GH" target="GH" id="16" weight="189834">
+        <attvalues>
+          <attvalue for="0" value="189834" />
+          <attvalue for="1" value="4.556016" />
+        </attvalues>
+      </edge>
+      <edge source="GH" target="KE" id="17" weight="600">
+        <attvalues>
+          <attvalue for="0" value="600" />
+          <attvalue for="1" value="0.0144" />
+        </attvalues>
+      </edge>
+      <edge source="GH" target="MZ" id="18" weight="72">
+        <attvalues>
+          <attvalue for="0" value="72" />
+          <attvalue for="1" value="0.001728" />
+        </attvalues>
+      </edge>
+      <edge source="GH" target="ZM" id="19" weight="30">
+        <attvalues>
+          <attvalue for="0" value="30" />
+          <attvalue for="1" value="0.00072" />
+        </attvalues>
+      </edge>
+      <edge source="KE" target="AO" id="20" weight="29">
+        <attvalues>
+          <attvalue for="0" value="29" />
+          <attvalue for="1" value="0.000696" />
+        </attvalues>
+      </edge>
+      <edge source="KE" target="CD" id="21" weight="87">
+        <attvalues>
+          <attvalue for="0" value="87" />
+          <attvalue for="1" value="0.002088" />
+        </attvalues>
+      </edge>
+      <edge source="KE" target="CM" id="22" weight="10">
+        <attvalues>
+          <attvalue for="0" value="10" />
+          <attvalue for="1" value="0.00024" />
+        </attvalues>
+      </edge>
+      <edge source="KE" target="GH" id="23" weight="84">
+        <attvalues>
+          <attvalue for="0" value="84" />
+          <attvalue for="1" value="0.002016" />
+        </attvalues>
+      </edge>
+      <edge source="KE" target="KE" id="24" weight="188130">
+        <attvalues>
+          <attvalue for="0" value="188130" />
+          <attvalue for="1" value="4.5151200000000005" />
+        </attvalues>
+      </edge>
+      <edge source="KE" target="MZ" id="25" weight="279">
+        <attvalues>
+          <attvalue for="0" value="279" />
+          <attvalue for="1" value="0.0066960000000000006" />
+        </attvalues>
+      </edge>
+      <edge source="KE" target="RW" id="26" weight="12796">
+        <attvalues>
+          <attvalue for="0" value="12796" />
+          <attvalue for="1" value="0.307104" />
+        </attvalues>
+      </edge>
+      <edge source="KE" target="TZ" id="27" weight="6209">
+        <attvalues>
+          <attvalue for="0" value="6209" />
+          <attvalue for="1" value="0.149016" />
+        </attvalues>
+      </edge>
+      <edge source="KE" target="UG" id="28" weight="1119">
+        <attvalues>
+          <attvalue for="0" value="1119" />
+          <attvalue for="1" value="0.026856" />
+        </attvalues>
+      </edge>
+      <edge source="MZ" target="CA" id="29" weight="137">
+        <attvalues>
+          <attvalue for="0" value="137" />
+          <attvalue for="1" value="0.003288" />
+        </attvalues>
+      </edge>
+      <edge source="MZ" target="CD" id="30" weight="10">
+        <attvalues>
+          <attvalue for="0" value="10" />
+          <attvalue for="1" value="0.00024" />
+        </attvalues>
+      </edge>
+      <edge source="MZ" target="KE" id="31" weight="3486">
+        <attvalues>
+          <attvalue for="0" value="3486" />
+          <attvalue for="1" value="0.08371100000000001" />
+        </attvalues>
+      </edge>
+      <edge source="MZ" target="MW" id="32" weight="21593">
+        <attvalues>
+          <attvalue for="0" value="21593" />
+          <attvalue for="1" value="0.5189819999999999" />
+        </attvalues>
+      </edge>
+      <edge source="MZ" target="MZ" id="33" weight="5787414">
+        <attvalues>
+          <attvalue for="0" value="5787414" />
+          <attvalue for="1" value="151.28367625" />
+        </attvalues>
+      </edge>
+      <edge source="MZ" target="RW" id="34" weight="8583">
+        <attvalues>
+          <attvalue for="0" value="8583" />
+          <attvalue for="1" value="0.1934305" />
+        </attvalues>
+      </edge>
+      <edge source="MZ" target="TZ" id="35" weight="1357">
+        <attvalues>
+          <attvalue for="0" value="1357" />
+          <attvalue for="1" value="0.0318825" />
+        </attvalues>
+      </edge>
+      <edge source="MZ" target="UG" id="36" weight="3708">
+        <attvalues>
+          <attvalue for="0" value="3708" />
+          <attvalue for="1" value="0.090786" />
+        </attvalues>
+      </edge>
+      <edge source="MZ" target="ZA" id="37" weight="35">
+        <attvalues>
+          <attvalue for="0" value="35" />
+          <attvalue for="1" value="0.000875" />
+        </attvalues>
+      </edge>
+      <edge source="MZ" target="ZM" id="38" weight="90">
+        <attvalues>
+          <attvalue for="0" value="90" />
+          <attvalue for="1" value="0.00216" />
+        </attvalues>
+      </edge>
+      <edge source="RW" target="KE" id="39" weight="360">
+        <attvalues>
+          <attvalue for="0" value="360" />
+          <attvalue for="1" value="0.00864" />
+        </attvalues>
+      </edge>
+      <edge source="RW" target="MW" id="40" weight="500">
+        <attvalues>
+          <attvalue for="0" value="500" />
+          <attvalue for="1" value="0.011999999999999999" />
+        </attvalues>
+      </edge>
+      <edge source="RW" target="RW" id="41" weight="102715">
+        <attvalues>
+          <attvalue for="0" value="102715" />
+          <attvalue for="1" value="2.46516" />
+        </attvalues>
+      </edge>
+      <edge source="RW" target="UG" id="42" weight="45">
+        <attvalues>
+          <attvalue for="0" value="45" />
+          <attvalue for="1" value="0.00108" />
+        </attvalues>
+      </edge>
+      <edge source="TZ" target="CD" id="43" weight="1607">
+        <attvalues>
+          <attvalue for="0" value="1607" />
+          <attvalue for="1" value="0.038568" />
+        </attvalues>
+      </edge>
+      <edge source="TZ" target="CM" id="44" weight="11">
+        <attvalues>
+          <attvalue for="0" value="11" />
+          <attvalue for="1" value="0.000264" />
+        </attvalues>
+      </edge>
+      <edge source="TZ" target="GH" id="45" weight="10049">
+        <attvalues>
+          <attvalue for="0" value="10049" />
+          <attvalue for="1" value="0.241176" />
+        </attvalues>
+      </edge>
+      <edge source="TZ" target="KE" id="46" weight="30368">
+        <attvalues>
+          <attvalue for="0" value="30368" />
+          <attvalue for="1" value="0.728832" />
+        </attvalues>
+      </edge>
+      <edge source="TZ" target="MW" id="47" weight="113067">
+        <attvalues>
+          <attvalue for="0" value="113067" />
+          <attvalue for="1" value="2.7098705" />
+        </attvalues>
+      </edge>
+      <edge source="TZ" target="MZ" id="48" weight="11573">
+        <attvalues>
+          <attvalue for="0" value="11573" />
+          <attvalue for="1" value="0.277402" />
+        </attvalues>
+      </edge>
+      <edge source="TZ" target="NL" id="49" weight="39">
+        <attvalues>
+          <attvalue for="0" value="39" />
+          <attvalue for="1" value="0.0012525" />
+        </attvalues>
+      </edge>
+      <edge source="TZ" target="RW" id="50" weight="246318">
+        <attvalues>
+          <attvalue for="0" value="246318" />
+          <attvalue for="1" value="5.910545" />
+        </attvalues>
+      </edge>
+      <edge source="TZ" target="TZ" id="51" weight="1189600">
+        <attvalues>
+          <attvalue for="0" value="1189600" />
+          <attvalue for="1" value="29.526694" />
+        </attvalues>
+      </edge>
+      <edge source="TZ" target="UG" id="52" weight="5951">
+        <attvalues>
+          <attvalue for="0" value="5951" />
+          <attvalue for="1" value="0.1426875" />
+        </attvalues>
+      </edge>
+      <edge source="TZ" target="ZA" id="53" weight="35">
+        <attvalues>
+          <attvalue for="0" value="35" />
+          <attvalue for="1" value="0.00084" />
+        </attvalues>
+      </edge>
+      <edge source="TZ" target="ZM" id="54" weight="94">
+        <attvalues>
+          <attvalue for="0" value="94" />
+          <attvalue for="1" value="0.002186" />
+        </attvalues>
+      </edge>
+      <edge source="AO" target="AO" id="55" weight="1286">
+        <attvalues>
+          <attvalue for="0" value="1286" />
+          <attvalue for="1" value="0.030864" />
+        </attvalues>
+      </edge>
+      <edge source="AO" target="CD" id="56" weight="83">
+        <attvalues>
+          <attvalue for="0" value="83" />
+          <attvalue for="1" value="0.001992" />
+        </attvalues>
+      </edge>
+      <edge source="AO" target="GB" id="57" weight="6">
+        <attvalues>
+          <attvalue for="0" value="6" />
+          <attvalue for="1" value="0.000144" />
+        </attvalues>
+      </edge>
+      <edge source="AO" target="MZ" id="58" weight="9">
+        <attvalues>
+          <attvalue for="0" value="9" />
+          <attvalue for="1" value="0.000216" />
+        </attvalues>
+      </edge>
+      <edge source="AO" target="TZ" id="59" weight="31">
+        <attvalues>
+          <attvalue for="0" value="31" />
+          <attvalue for="1" value="0.000744" />
+        </attvalues>
+      </edge>
+      <edge source="AO" target="UG" id="60" weight="120">
+        <attvalues>
+          <attvalue for="0" value="120" />
+          <attvalue for="1" value="0.00288" />
+        </attvalues>
+      </edge>
+      <edge source="CD" target="CD" id="61" weight="297563">
+        <attvalues>
+          <attvalue for="0" value="297563" />
+          <attvalue for="1" value="7.141512" />
+        </attvalues>
+      </edge>
+      <edge source="CD" target="IN" id="62" weight="37">
+        <attvalues>
+          <attvalue for="0" value="37" />
+          <attvalue for="1" value="0.000888" />
+        </attvalues>
+      </edge>
+      <edge source="CD" target="MZ" id="63" weight="16">
+        <attvalues>
+          <attvalue for="0" value="16" />
+          <attvalue for="1" value="0.000384" />
+        </attvalues>
+      </edge>
+      <edge source="CD" target="RW" id="64" weight="295">
+        <attvalues>
+          <attvalue for="0" value="295" />
+          <attvalue for="1" value="0.00708" />
+        </attvalues>
+      </edge>
+      <edge source="CD" target="TZ" id="65" weight="12">
+        <attvalues>
+          <attvalue for="0" value="12" />
+          <attvalue for="1" value="0.000288" />
+        </attvalues>
+      </edge>
+      <edge source="CD" target="UG" id="66" weight="406">
+        <attvalues>
+          <attvalue for="0" value="406" />
+          <attvalue for="1" value="0.009744000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="AO" id="67" weight="345">
+        <attvalues>
+          <attvalue for="0" value="345" />
+          <attvalue for="1" value="0.00828" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="CA" id="68" weight="1648">
+        <attvalues>
+          <attvalue for="0" value="1648" />
+          <attvalue for="1" value="0.039552" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="CD" id="69" weight="1973">
+        <attvalues>
+          <attvalue for="0" value="1973" />
+          <attvalue for="1" value="0.047352" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="CH" id="70" weight="8">
+        <attvalues>
+          <attvalue for="0" value="8" />
+          <attvalue for="1" value="0.000192" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="CM" id="71" weight="243">
+        <attvalues>
+          <attvalue for="0" value="243" />
+          <attvalue for="1" value="0.005832" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="ES" id="72" weight="367">
+        <attvalues>
+          <attvalue for="0" value="367" />
+          <attvalue for="1" value="0.008808" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="GB" id="73" weight="10639">
+        <attvalues>
+          <attvalue for="0" value="10639" />
+          <attvalue for="1" value="0.255336" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="GH" id="74" weight="32187">
+        <attvalues>
+          <attvalue for="0" value="32187" />
+          <attvalue for="1" value="0.772488" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="IE" id="75" weight="24">
+        <attvalues>
+          <attvalue for="0" value="24" />
+          <attvalue for="1" value="0.000576" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="KE" id="76" weight="21178">
+        <attvalues>
+          <attvalue for="0" value="21178" />
+          <attvalue for="1" value="0.5082720000000001" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="MW" id="77" weight="8238">
+        <attvalues>
+          <attvalue for="0" value="8238" />
+          <attvalue for="1" value="0.19771199999999997" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="MZ" id="78" weight="69369">
+        <attvalues>
+          <attvalue for="0" value="69369" />
+          <attvalue for="1" value="2.096892" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="NG" id="79" weight="2">
+        <attvalues>
+          <attvalue for="0" value="2" />
+          <attvalue for="1" value="4.8e-05" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="PT" id="80" weight="22">
+        <attvalues>
+          <attvalue for="0" value="22" />
+          <attvalue for="1" value="0.000528" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="QA" id="81" weight="173">
+        <attvalues>
+          <attvalue for="0" value="173" />
+          <attvalue for="1" value="0.004152" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="RW" id="82" weight="12758">
+        <attvalues>
+          <attvalue for="0" value="12758" />
+          <attvalue for="1" value="0.306192" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="TZ" id="83" weight="21056">
+        <attvalues>
+          <attvalue for="0" value="21056" />
+          <attvalue for="1" value="0.505344" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="UG" id="84" weight="12851">
+        <attvalues>
+          <attvalue for="0" value="12851" />
+          <attvalue for="1" value="0.30842400000000003" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="ZA" id="85" weight="2443">
+        <attvalues>
+          <attvalue for="0" value="2443" />
+          <attvalue for="1" value="0.069852" />
+        </attvalues>
+      </edge>
+      <edge source="GB" target="ZM" id="86" weight="1053">
+        <attvalues>
+          <attvalue for="0" value="1053" />
+          <attvalue for="1" value="0.025272" />
+        </attvalues>
+      </edge>
+      <edge source="UG" target="KE" id="87" weight="72">
+        <attvalues>
+          <attvalue for="0" value="72" />
+          <attvalue for="1" value="0.001728" />
+        </attvalues>
+      </edge>
+      <edge source="UG" target="MW" id="88" weight="1198">
+        <attvalues>
+          <attvalue for="0" value="1198" />
+          <attvalue for="1" value="0.028752" />
+        </attvalues>
+      </edge>
+      <edge source="UG" target="MZ" id="89" weight="75">
+        <attvalues>
+          <attvalue for="0" value="75" />
+          <attvalue for="1" value="0.0018" />
+        </attvalues>
+      </edge>
+      <edge source="UG" target="RW" id="90" weight="3721">
+        <attvalues>
+          <attvalue for="0" value="3721" />
+          <attvalue for="1" value="0.089304" />
+        </attvalues>
+      </edge>
+      <edge source="UG" target="TZ" id="91" weight="4466">
+        <attvalues>
+          <attvalue for="0" value="4466" />
+          <attvalue for="1" value="0.10718399999999999" />
+        </attvalues>
+      </edge>
+      <edge source="UG" target="UG" id="92" weight="46613">
+        <attvalues>
+          <attvalue for="0" value="46613" />
+          <attvalue for="1" value="1.118712" />
+        </attvalues>
+      </edge>
+      <edge source="UG" target="ZM" id="93" weight="78">
+        <attvalues>
+          <attvalue for="0" value="78" />
+          <attvalue for="1" value="0.001872" />
+        </attvalues>
+      </edge>
+      <edge source="AR" target="TZ" id="94" weight="49">
+        <attvalues>
+          <attvalue for="0" value="49" />
+          <attvalue for="1" value="0.001176" />
+        </attvalues>
+      </edge>
+      <edge source="AR" target="UG" id="95" weight="110">
+        <attvalues>
+          <attvalue for="0" value="110" />
+          <attvalue for="1" value="0.00264" />
+        </attvalues>
+      </edge>
+      <edge source="AT" target="CA" id="96" weight="178">
+        <attvalues>
+          <attvalue for="0" value="178" />
+          <attvalue for="1" value="0.004272" />
+        </attvalues>
+      </edge>
+      <edge source="AT" target="TZ" id="97" weight="362">
+        <attvalues>
+          <attvalue for="0" value="362" />
+          <attvalue for="1" value="0.008688" />
+        </attvalues>
+      </edge>
+      <edge source="AU" target="MZ" id="98" weight="416">
+        <attvalues>
+          <attvalue for="0" value="416" />
+          <attvalue for="1" value="0.009984" />
+        </attvalues>
+      </edge>
+      <edge source="BD" target="RW" id="99" weight="88">
+        <attvalues>
+          <attvalue for="0" value="88" />
+          <attvalue for="1" value="0.002112" />
+        </attvalues>
+      </edge>
+      <edge source="BE" target="BE" id="100" weight="192">
+        <attvalues>
+          <attvalue for="0" value="192" />
+          <attvalue for="1" value="0.004608" />
+        </attvalues>
+      </edge>
+      <edge source="BE" target="CD" id="101" weight="243">
+        <attvalues>
+          <attvalue for="0" value="243" />
+          <attvalue for="1" value="0.0058319999999999995" />
+        </attvalues>
+      </edge>
+      <edge source="BE" target="GB" id="102" weight="154">
+        <attvalues>
+          <attvalue for="0" value="154" />
+          <attvalue for="1" value="0.003696" />
+        </attvalues>
+      </edge>
+      <edge source="BE" target="GH" id="103" weight="13206">
+        <attvalues>
+          <attvalue for="0" value="13206" />
+          <attvalue for="1" value="0.316944" />
+        </attvalues>
+      </edge>
+      <edge source="BE" target="KE" id="104" weight="3973">
+        <attvalues>
+          <attvalue for="0" value="3973" />
+          <attvalue for="1" value="0.09535199999999999" />
+        </attvalues>
+      </edge>
+      <edge source="BE" target="MW" id="105" weight="22096">
+        <attvalues>
+          <attvalue for="0" value="22096" />
+          <attvalue for="1" value="0.530304" />
+        </attvalues>
+      </edge>
+      <edge source="BE" target="MZ" id="106" weight="346">
+        <attvalues>
+          <attvalue for="0" value="346" />
+          <attvalue for="1" value="0.008304" />
+        </attvalues>
+      </edge>
+      <edge source="BE" target="RW" id="107" weight="1856">
+        <attvalues>
+          <attvalue for="0" value="1856" />
+          <attvalue for="1" value="0.044544" />
+        </attvalues>
+      </edge>
+      <edge source="BE" target="TZ" id="108" weight="21988">
+        <attvalues>
+          <attvalue for="0" value="21988" />
+          <attvalue for="1" value="0.527712" />
+        </attvalues>
+      </edge>
+      <edge source="BE" target="UG" id="109" weight="157">
+        <attvalues>
+          <attvalue for="0" value="157" />
+          <attvalue for="1" value="0.0037680000000000005" />
+        </attvalues>
+      </edge>
+      <edge source="MW" target="CD" id="110" weight="12">
+        <attvalues>
+          <attvalue for="0" value="12" />
+          <attvalue for="1" value="0.000288" />
+        </attvalues>
+      </edge>
+      <edge source="MW" target="MW" id="111" weight="256930">
+        <attvalues>
+          <attvalue for="0" value="256930" />
+          <attvalue for="1" value="6.16632" />
+        </attvalues>
+      </edge>
+      <edge source="MW" target="MZ" id="112" weight="92">
+        <attvalues>
+          <attvalue for="0" value="92" />
+          <attvalue for="1" value="0.002208" />
+        </attvalues>
+      </edge>
+      <edge source="MW" target="UG" id="113" weight="286">
+        <attvalues>
+          <attvalue for="0" value="286" />
+          <attvalue for="1" value="0.006864" />
+        </attvalues>
+      </edge>
+      <edge source="BM" target="CA" id="114" weight="941">
+        <attvalues>
+          <attvalue for="0" value="941" />
+          <attvalue for="1" value="0.022584" />
+        </attvalues>
+      </edge>
+      <edge source="BR" target="BR" id="115" weight="36">
+        <attvalues>
+          <attvalue for="0" value="36" />
+          <attvalue for="1" value="0.000864" />
+        </attvalues>
+      </edge>
+      <edge source="BR" target="GH" id="116" weight="1040">
+        <attvalues>
+          <attvalue for="0" value="1040" />
+          <attvalue for="1" value="0.02496" />
+        </attvalues>
+      </edge>
+      <edge source="BR" target="MZ" id="117" weight="612">
+        <attvalues>
+          <attvalue for="0" value="612" />
+          <attvalue for="1" value="0.014688" />
+        </attvalues>
+      </edge>
+      <edge source="IN" target="CD" id="118" weight="399">
+        <attvalues>
+          <attvalue for="0" value="399" />
+          <attvalue for="1" value="0.009576" />
+        </attvalues>
+      </edge>
+      <edge source="IN" target="KE" id="119" weight="5483">
+        <attvalues>
+          <attvalue for="0" value="5483" />
+          <attvalue for="1" value="0.13159200000000001" />
+        </attvalues>
+      </edge>
+      <edge source="IN" target="MW" id="120" weight="60">
+        <attvalues>
+          <attvalue for="0" value="60" />
+          <attvalue for="1" value="0.00144" />
+        </attvalues>
+      </edge>
+      <edge source="IN" target="MZ" id="121" weight="14222">
+        <attvalues>
+          <attvalue for="0" value="14222" />
+          <attvalue for="1" value="0.341328" />
+        </attvalues>
+      </edge>
+      <edge source="IN" target="RW" id="122" weight="7">
+        <attvalues>
+          <attvalue for="0" value="7" />
+          <attvalue for="1" value="0.00016800000000000002" />
+        </attvalues>
+      </edge>
+      <edge source="IN" target="TZ" id="123" weight="151">
+        <attvalues>
+          <attvalue for="0" value="151" />
+          <attvalue for="1" value="0.003624" />
+        </attvalues>
+      </edge>
+      <edge source="IN" target="UG" id="124" weight="7">
+        <attvalues>
+          <attvalue for="0" value="7" />
+          <attvalue for="1" value="0.00016800000000000002" />
+        </attvalues>
+      </edge>
+      <edge source="IN" target="ZA" id="125" weight="35">
+        <attvalues>
+          <attvalue for="0" value="35" />
+          <attvalue for="1" value="0.00084" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="BR" id="126" weight="20">
+        <attvalues>
+          <attvalue for="0" value="20" />
+          <attvalue for="1" value="0.00048" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="CA" id="127" weight="3664">
+        <attvalues>
+          <attvalue for="0" value="3664" />
+          <attvalue for="1" value="0.087936" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="CD" id="128" weight="297">
+        <attvalues>
+          <attvalue for="0" value="297" />
+          <attvalue for="1" value="0.007128000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="EG" id="129" weight="20">
+        <attvalues>
+          <attvalue for="0" value="20" />
+          <attvalue for="1" value="0.00048" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="ES" id="130" weight="147">
+        <attvalues>
+          <attvalue for="0" value="147" />
+          <attvalue for="1" value="0.003528" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="GB" id="131" weight="370">
+        <attvalues>
+          <attvalue for="0" value="370" />
+          <attvalue for="1" value="0.00888" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="GH" id="132" weight="15316">
+        <attvalues>
+          <attvalue for="0" value="15316" />
+          <attvalue for="1" value="0.367584" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="KE" id="133" weight="352">
+        <attvalues>
+          <attvalue for="0" value="352" />
+          <attvalue for="1" value="0.008448" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="MW" id="134" weight="612">
+        <attvalues>
+          <attvalue for="0" value="612" />
+          <attvalue for="1" value="0.014688" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="MZ" id="135" weight="356">
+        <attvalues>
+          <attvalue for="0" value="356" />
+          <attvalue for="1" value="0.008544" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="NG" id="136" weight="2">
+        <attvalues>
+          <attvalue for="0" value="2" />
+          <attvalue for="1" value="4.8e-05" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="RW" id="137" weight="132">
+        <attvalues>
+          <attvalue for="0" value="132" />
+          <attvalue for="1" value="0.0031680000000000002" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="TZ" id="138" weight="12">
+        <attvalues>
+          <attvalue for="0" value="12" />
+          <attvalue for="1" value="0.000288" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="UG" id="139" weight="14">
+        <attvalues>
+          <attvalue for="0" value="14" />
+          <attvalue for="1" value="0.00033600000000000004" />
+        </attvalues>
+      </edge>
+      <edge source="CH" target="ZA" id="140" weight="175">
+        <attvalues>
+          <attvalue for="0" value="175" />
+          <attvalue for="1" value="0.0042" />
+        </attvalues>
+      </edge>
+      <edge source="EG" target="MZ" id="141" weight="37">
+        <attvalues>
+          <attvalue for="0" value="37" />
+          <attvalue for="1" value="0.000888" />
+        </attvalues>
+      </edge>
+      <edge source="EG" target="RW" id="142" weight="5897">
+        <attvalues>
+          <attvalue for="0" value="5897" />
+          <attvalue for="1" value="0.141528" />
+        </attvalues>
+      </edge>
+      <edge source="EG" target="TZ" id="143" weight="445">
+        <attvalues>
+          <attvalue for="0" value="445" />
+          <attvalue for="1" value="0.01068" />
+        </attvalues>
+      </edge>
+      <edge source="ES" target="ES" id="144" weight="1487">
+        <attvalues>
+          <attvalue for="0" value="1487" />
+          <attvalue for="1" value="0.035688" />
+        </attvalues>
+      </edge>
+      <edge source="ES" target="GB" id="145" weight="108">
+        <attvalues>
+          <attvalue for="0" value="108" />
+          <attvalue for="1" value="0.002592" />
+        </attvalues>
+      </edge>
+      <edge source="ES" target="GH" id="146" weight="3790">
+        <attvalues>
+          <attvalue for="0" value="3790" />
+          <attvalue for="1" value="0.09096" />
+        </attvalues>
+      </edge>
+      <edge source="ES" target="MW" id="147" weight="1024">
+        <attvalues>
+          <attvalue for="0" value="1024" />
+          <attvalue for="1" value="0.024576" />
+        </attvalues>
+      </edge>
+      <edge source="ES" target="UG" id="148" weight="243">
+        <attvalues>
+          <attvalue for="0" value="243" />
+          <attvalue for="1" value="0.005832" />
+        </attvalues>
+      </edge>
+      <edge source="NG" target="ES" id="149" weight="12">
+        <attvalues>
+          <attvalue for="0" value="12" />
+          <attvalue for="1" value="0.000288" />
+        </attvalues>
+      </edge>
+      <edge source="NG" target="GH" id="150" weight="8161">
+        <attvalues>
+          <attvalue for="0" value="8161" />
+          <attvalue for="1" value="0.19586399999999998" />
+        </attvalues>
+      </edge>
+      <edge source="NG" target="NG" id="151" weight="236">
+        <attvalues>
+          <attvalue for="0" value="236" />
+          <attvalue for="1" value="0.005664000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="ZA" target="CH" id="152" weight="39">
+        <attvalues>
+          <attvalue for="0" value="39" />
+          <attvalue for="1" value="0.000936" />
+        </attvalues>
+      </edge>
+      <edge source="ZA" target="GB" id="153" weight="62">
+        <attvalues>
+          <attvalue for="0" value="62" />
+          <attvalue for="1" value="0.001488" />
+        </attvalues>
+      </edge>
+      <edge source="ZA" target="GH" id="154" weight="1980">
+        <attvalues>
+          <attvalue for="0" value="1980" />
+          <attvalue for="1" value="0.04752" />
+        </attvalues>
+      </edge>
+      <edge source="ZA" target="KE" id="155" weight="374">
+        <attvalues>
+          <attvalue for="0" value="374" />
+          <attvalue for="1" value="0.008976000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="ZA" target="MW" id="156" weight="4163">
+        <attvalues>
+          <attvalue for="0" value="4163" />
+          <attvalue for="1" value="0.099912" />
+        </attvalues>
+      </edge>
+      <edge source="ZA" target="MZ" id="157" weight="73517">
+        <attvalues>
+          <attvalue for="0" value="73517" />
+          <attvalue for="1" value="1.771834" />
+        </attvalues>
+      </edge>
+      <edge source="ZA" target="QA" id="158" weight="56">
+        <attvalues>
+          <attvalue for="0" value="56" />
+          <attvalue for="1" value="0.0013440000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="ZA" target="RW" id="159" weight="880">
+        <attvalues>
+          <attvalue for="0" value="880" />
+          <attvalue for="1" value="0.02112" />
+        </attvalues>
+      </edge>
+      <edge source="ZA" target="SZ" id="160" weight="32">
+        <attvalues>
+          <attvalue for="0" value="32" />
+          <attvalue for="1" value="0.000768" />
+        </attvalues>
+      </edge>
+      <edge source="ZA" target="TZ" id="161" weight="2656">
+        <attvalues>
+          <attvalue for="0" value="2656" />
+          <attvalue for="1" value="0.06374400000000001" />
+        </attvalues>
+      </edge>
+      <edge source="ZA" target="UG" id="162" weight="582">
+        <attvalues>
+          <attvalue for="0" value="582" />
+          <attvalue for="1" value="0.013968000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="ZA" target="ZA" id="163" weight="7264">
+        <attvalues>
+          <attvalue for="0" value="7264" />
+          <attvalue for="1" value="0.174336" />
+        </attvalues>
+      </edge>
+      <edge source="CI" target="GH" id="164" weight="600">
+        <attvalues>
+          <attvalue for="0" value="600" />
+          <attvalue for="1" value="0.0144" />
+        </attvalues>
+      </edge>
+      <edge source="CI" target="MZ" id="165" weight="596">
+        <attvalues>
+          <attvalue for="0" value="596" />
+          <attvalue for="1" value="0.014304" />
+        </attvalues>
+      </edge>
+      <edge source="CM" target="CM" id="166" weight="4137">
+        <attvalues>
+          <attvalue for="0" value="4137" />
+          <attvalue for="1" value="0.099288" />
+        </attvalues>
+      </edge>
+      <edge source="CN" target="CD" id="167" weight="600">
+        <attvalues>
+          <attvalue for="0" value="600" />
+          <attvalue for="1" value="0.0144" />
+        </attvalues>
+      </edge>
+      <edge source="CN" target="GH" id="168" weight="4870">
+        <attvalues>
+          <attvalue for="0" value="4870" />
+          <attvalue for="1" value="0.11688" />
+        </attvalues>
+      </edge>
+      <edge source="CN" target="MZ" id="169" weight="111">
+        <attvalues>
+          <attvalue for="0" value="111" />
+          <attvalue for="1" value="0.002664" />
+        </attvalues>
+      </edge>
+      <edge source="CN" target="RW" id="170" weight="11">
+        <attvalues>
+          <attvalue for="0" value="11" />
+          <attvalue for="1" value="0.000264" />
+        </attvalues>
+      </edge>
+      <edge source="CN" target="TZ" id="171" weight="1010">
+        <attvalues>
+          <attvalue for="0" value="1010" />
+          <attvalue for="1" value="0.02424" />
+        </attvalues>
+      </edge>
+      <edge source="CN" target="UG" id="172" weight="1127">
+        <attvalues>
+          <attvalue for="0" value="1127" />
+          <attvalue for="1" value="0.027047999999999996" />
+        </attvalues>
+      </edge>
+      <edge source="CO" target="CO" id="173" weight="99">
+        <attvalues>
+          <attvalue for="0" value="99" />
+          <attvalue for="1" value="0.002376" />
+        </attvalues>
+      </edge>
+      <edge source="CO" target="MZ" id="174" weight="4324">
+        <attvalues>
+          <attvalue for="0" value="4324" />
+          <attvalue for="1" value="0.10377600000000001" />
+        </attvalues>
+      </edge>
+      <edge source="CY" target="GH" id="175" weight="276">
+        <attvalues>
+          <attvalue for="0" value="276" />
+          <attvalue for="1" value="0.006624" />
+        </attvalues>
+      </edge>
+      <edge source="DE" target="CD" id="176" weight="11">
+        <attvalues>
+          <attvalue for="0" value="11" />
+          <attvalue for="1" value="0.000264" />
+        </attvalues>
+      </edge>
+      <edge source="DE" target="CM" id="177" weight="4">
+        <attvalues>
+          <attvalue for="0" value="4" />
+          <attvalue for="1" value="9.6e-05" />
+        </attvalues>
+      </edge>
+      <edge source="DE" target="ES" id="178" weight="340">
+        <attvalues>
+          <attvalue for="0" value="340" />
+          <attvalue for="1" value="0.00816" />
+        </attvalues>
+      </edge>
+      <edge source="DE" target="GB" id="179" weight="524">
+        <attvalues>
+          <attvalue for="0" value="524" />
+          <attvalue for="1" value="0.012576" />
+        </attvalues>
+      </edge>
+      <edge source="DE" target="KE" id="180" weight="326">
+        <attvalues>
+          <attvalue for="0" value="326" />
+          <attvalue for="1" value="0.007824" />
+        </attvalues>
+      </edge>
+      <edge source="DE" target="MW" id="181" weight="2429">
+        <attvalues>
+          <attvalue for="0" value="2429" />
+          <attvalue for="1" value="0.058295999999999994" />
+        </attvalues>
+      </edge>
+      <edge source="DE" target="MZ" id="182" weight="348">
+        <attvalues>
+          <attvalue for="0" value="348" />
+          <attvalue for="1" value="0.008352" />
+        </attvalues>
+      </edge>
+      <edge source="DE" target="RW" id="183" weight="232">
+        <attvalues>
+          <attvalue for="0" value="232" />
+          <attvalue for="1" value="0.005568" />
+        </attvalues>
+      </edge>
+      <edge source="DE" target="UG" id="184" weight="69">
+        <attvalues>
+          <attvalue for="0" value="69" />
+          <attvalue for="1" value="0.0016560000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="DE" target="ZA" id="185" weight="68">
+        <attvalues>
+          <attvalue for="0" value="68" />
+          <attvalue for="1" value="0.001632" />
+        </attvalues>
+      </edge>
+      <edge source="DE" target="ZM" id="186" weight="47">
+        <attvalues>
+          <attvalue for="0" value="47" />
+          <attvalue for="1" value="0.001128" />
+        </attvalues>
+      </edge>
+      <edge source="ZM" target="CD" id="187" weight="10456">
+        <attvalues>
+          <attvalue for="0" value="10456" />
+          <attvalue for="1" value="0.250944" />
+        </attvalues>
+      </edge>
+      <edge source="ZM" target="GH" id="188" weight="112">
+        <attvalues>
+          <attvalue for="0" value="112" />
+          <attvalue for="1" value="0.002688" />
+        </attvalues>
+      </edge>
+      <edge source="ZM" target="MW" id="189" weight="63257">
+        <attvalues>
+          <attvalue for="0" value="63257" />
+          <attvalue for="1" value="1.518168" />
+        </attvalues>
+      </edge>
+      <edge source="ZM" target="MZ" id="190" weight="13748">
+        <attvalues>
+          <attvalue for="0" value="13748" />
+          <attvalue for="1" value="0.32995199999999997" />
+        </attvalues>
+      </edge>
+      <edge source="ZM" target="RW" id="191" weight="74">
+        <attvalues>
+          <attvalue for="0" value="74" />
+          <attvalue for="1" value="0.001776" />
+        </attvalues>
+      </edge>
+      <edge source="ZM" target="TZ" id="192" weight="985">
+        <attvalues>
+          <attvalue for="0" value="985" />
+          <attvalue for="1" value="0.02364" />
+        </attvalues>
+      </edge>
+      <edge source="ZM" target="UG" id="193" weight="281">
+        <attvalues>
+          <attvalue for="0" value="281" />
+          <attvalue for="1" value="0.006744" />
+        </attvalues>
+      </edge>
+      <edge source="ZM" target="ZM" id="194" weight="32295">
+        <attvalues>
+          <attvalue for="0" value="32295" />
+          <attvalue for="1" value="0.77508" />
+        </attvalues>
+      </edge>
+      <edge source="DK" target="MW" id="195" weight="861">
+        <attvalues>
+          <attvalue for="0" value="861" />
+          <attvalue for="1" value="0.020664" />
+        </attvalues>
+      </edge>
+      <edge source="DK" target="MZ" id="196" weight="48">
+        <attvalues>
+          <attvalue for="0" value="48" />
+          <attvalue for="1" value="0.001152" />
+        </attvalues>
+      </edge>
+      <edge source="DZ" target="DZ" id="197" weight="2">
+        <attvalues>
+          <attvalue for="0" value="2" />
+          <attvalue for="1" value="4.8e-05" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="AO" id="198" weight="14">
+        <attvalues>
+          <attvalue for="0" value="14" />
+          <attvalue for="1" value="0.00033600000000000004" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="CA" id="199" weight="521">
+        <attvalues>
+          <attvalue for="0" value="521" />
+          <attvalue for="1" value="0.012504000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="CD" id="200" weight="642">
+        <attvalues>
+          <attvalue for="0" value="642" />
+          <attvalue for="1" value="0.015407999999999998" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="CM" id="201" weight="2024">
+        <attvalues>
+          <attvalue for="0" value="2024" />
+          <attvalue for="1" value="0.048576" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="CO" id="202" weight="11">
+        <attvalues>
+          <attvalue for="0" value="11" />
+          <attvalue for="1" value="0.000264" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="DE" id="203" weight="35">
+        <attvalues>
+          <attvalue for="0" value="35" />
+          <attvalue for="1" value="0.00084" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="ES" id="204" weight="729">
+        <attvalues>
+          <attvalue for="0" value="729" />
+          <attvalue for="1" value="0.017496" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="GB" id="205" weight="2376">
+        <attvalues>
+          <attvalue for="0" value="2376" />
+          <attvalue for="1" value="0.057024" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="GH" id="206" weight="4946">
+        <attvalues>
+          <attvalue for="0" value="4946" />
+          <attvalue for="1" value="0.11870399999999999" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="ID" id="207" weight="17">
+        <attvalues>
+          <attvalue for="0" value="17" />
+          <attvalue for="1" value="0.000408" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="IE" id="208" weight="12">
+        <attvalues>
+          <attvalue for="0" value="12" />
+          <attvalue for="1" value="0.000288" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="KE" id="209" weight="106">
+        <attvalues>
+          <attvalue for="0" value="106" />
+          <attvalue for="1" value="0.002544" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="MW" id="210" weight="1469">
+        <attvalues>
+          <attvalue for="0" value="1469" />
+          <attvalue for="1" value="0.035256" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="MZ" id="211" weight="3625">
+        <attvalues>
+          <attvalue for="0" value="3625" />
+          <attvalue for="1" value="0.087" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="RW" id="212" weight="7206">
+        <attvalues>
+          <attvalue for="0" value="7206" />
+          <attvalue for="1" value="0.17294400000000001" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="UG" id="213" weight="596">
+        <attvalues>
+          <attvalue for="0" value="596" />
+          <attvalue for="1" value="0.014304" />
+        </attvalues>
+      </edge>
+      <edge source="FR" target="ZA" id="214" weight="127">
+        <attvalues>
+          <attvalue for="0" value="127" />
+          <attvalue for="1" value="0.003048" />
+        </attvalues>
+      </edge>
+      <edge source="ID" target="MZ" id="215" weight="21">
+        <attvalues>
+          <attvalue for="0" value="21" />
+          <attvalue for="1" value="0.000504" />
+        </attvalues>
+      </edge>
+      <edge source="IE" target="GB" id="216" weight="15">
+        <attvalues>
+          <attvalue for="0" value="15" />
+          <attvalue for="1" value="0.00036" />
+        </attvalues>
+      </edge>
+      <edge source="PT" target="AO" id="217" weight="209">
+        <attvalues>
+          <attvalue for="0" value="209" />
+          <attvalue for="1" value="0.005016" />
+        </attvalues>
+      </edge>
+      <edge source="PT" target="CD" id="218" weight="12">
+        <attvalues>
+          <attvalue for="0" value="12" />
+          <attvalue for="1" value="0.000288" />
+        </attvalues>
+      </edge>
+      <edge source="PT" target="MZ" id="219" weight="8183">
+        <attvalues>
+          <attvalue for="0" value="8183" />
+          <attvalue for="1" value="0.196392" />
+        </attvalues>
+      </edge>
+      <edge source="GR" target="GB" id="220" weight="48">
+        <attvalues>
+          <attvalue for="0" value="48" />
+          <attvalue for="1" value="0.001152" />
+        </attvalues>
+      </edge>
+      <edge source="JP" target="CA" id="221" weight="62">
+        <attvalues>
+          <attvalue for="0" value="62" />
+          <attvalue for="1" value="0.001488" />
+        </attvalues>
+      </edge>
+      <edge source="JP" target="CD" id="222" weight="294">
+        <attvalues>
+          <attvalue for="0" value="294" />
+          <attvalue for="1" value="0.007056000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="JP" target="GB" id="223" weight="3870">
+        <attvalues>
+          <attvalue for="0" value="3870" />
+          <attvalue for="1" value="0.09288" />
+        </attvalues>
+      </edge>
+      <edge source="JP" target="GH" id="224" weight="131">
+        <attvalues>
+          <attvalue for="0" value="131" />
+          <attvalue for="1" value="0.003144" />
+        </attvalues>
+      </edge>
+      <edge source="JP" target="KE" id="225" weight="1295">
+        <attvalues>
+          <attvalue for="0" value="1295" />
+          <attvalue for="1" value="0.03108" />
+        </attvalues>
+      </edge>
+      <edge source="JP" target="MZ" id="226" weight="38">
+        <attvalues>
+          <attvalue for="0" value="38" />
+          <attvalue for="1" value="0.000912" />
+        </attvalues>
+      </edge>
+      <edge source="JP" target="TZ" id="227" weight="47">
+        <attvalues>
+          <attvalue for="0" value="47" />
+          <attvalue for="1" value="0.001128" />
+        </attvalues>
+      </edge>
+      <edge source="KM" target="MZ" id="228" weight="24">
+        <attvalues>
+          <attvalue for="0" value="24" />
+          <attvalue for="1" value="0.000576" />
+        </attvalues>
+      </edge>
+      <edge source="KM" target="TZ" id="229" weight="2115">
+        <attvalues>
+          <attvalue for="0" value="2115" />
+          <attvalue for="1" value="0.05076" />
+        </attvalues>
+      </edge>
+      <edge source="KR" target="GH" id="230" weight="228">
+        <attvalues>
+          <attvalue for="0" value="228" />
+          <attvalue for="1" value="0.005472" />
+        </attvalues>
+      </edge>
+      <edge source="KR" target="MZ" id="231" weight="60">
+        <attvalues>
+          <attvalue for="0" value="60" />
+          <attvalue for="1" value="0.00144" />
+        </attvalues>
+      </edge>
+      <edge source="KW" target="CD" id="232" weight="577">
+        <attvalues>
+          <attvalue for="0" value="577" />
+          <attvalue for="1" value="0.013848000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="LR" target="KE" id="233" weight="255">
+        <attvalues>
+          <attvalue for="0" value="255" />
+          <attvalue for="1" value="0.00612" />
+        </attvalues>
+      </edge>
+      <edge source="LR" target="LR" id="234" weight="798">
+        <attvalues>
+          <attvalue for="0" value="798" />
+          <attvalue for="1" value="0.019152000000000002" />
+        </attvalues>
+      </edge>
+      <edge source="LR" target="MZ" id="235" weight="32">
+        <attvalues>
+          <attvalue for="0" value="32" />
+          <attvalue for="1" value="0.000768" />
+        </attvalues>
+      </edge>
+      <edge source="LS" target="MZ" id="236" weight="12">
+        <attvalues>
+          <attvalue for="0" value="12" />
+          <attvalue for="1" value="0.000288" />
+        </attvalues>
+      </edge>
+      <edge source="LT" target="MZ" id="237" weight="968">
+        <attvalues>
+          <attvalue for="0" value="968" />
+          <attvalue for="1" value="0.023232" />
+        </attvalues>
+      </edge>
+      <edge source="LT" target="ZM" id="238" weight="141">
+        <attvalues>
+          <attvalue for="0" value="141" />
+          <attvalue for="1" value="0.0033840000000000003" />
+        </attvalues>
+      </edge>
+      <edge source="LU" target="GB" id="239" weight="141">
+        <attvalues>
+          <attvalue for="0" value="141" />
+          <attvalue for="1" value="0.0033840000000000003" />
+        </attvalues>
+      </edge>
+      <edge source="MT" target="MW" id="240" weight="552">
+        <attvalues>
+          <attvalue for="0" value="552" />
+          <attvalue for="1" value="0.013248000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="MT" target="TZ" id="241" weight="1260">
+        <attvalues>
+          <attvalue for="0" value="1260" />
+          <attvalue for="1" value="0.030240000000000003" />
+        </attvalues>
+      </edge>
+      <edge source="MY" target="MZ" id="242" weight="96">
+        <attvalues>
+          <attvalue for="0" value="96" />
+          <attvalue for="1" value="0.002304" />
+        </attvalues>
+      </edge>
+      <edge source="MY" target="RW" id="243" weight="130">
+        <attvalues>
+          <attvalue for="0" value="130" />
+          <attvalue for="1" value="0.00312" />
+        </attvalues>
+      </edge>
+      <edge source="MY" target="TZ" id="244" weight="180">
+        <attvalues>
+          <attvalue for="0" value="180" />
+          <attvalue for="1" value="0.00432" />
+        </attvalues>
+      </edge>
+      <edge source="MY" target="UG" id="245" weight="15">
+        <attvalues>
+          <attvalue for="0" value="15" />
+          <attvalue for="1" value="0.00036" />
+        </attvalues>
+      </edge>
+      <edge source="NL" target="CD" id="246" weight="646">
+        <attvalues>
+          <attvalue for="0" value="646" />
+          <attvalue for="1" value="0.015504" />
+        </attvalues>
+      </edge>
+      <edge source="NL" target="GB" id="247" weight="883">
+        <attvalues>
+          <attvalue for="0" value="883" />
+          <attvalue for="1" value="0.021192" />
+        </attvalues>
+      </edge>
+      <edge source="NL" target="GH" id="248" weight="1586">
+        <attvalues>
+          <attvalue for="0" value="1586" />
+          <attvalue for="1" value="0.038064" />
+        </attvalues>
+      </edge>
+      <edge source="NL" target="KE" id="249" weight="1032">
+        <attvalues>
+          <attvalue for="0" value="1032" />
+          <attvalue for="1" value="0.024768000000000002" />
+        </attvalues>
+      </edge>
+      <edge source="NL" target="MW" id="250" weight="37">
+        <attvalues>
+          <attvalue for="0" value="37" />
+          <attvalue for="1" value="0.000888" />
+        </attvalues>
+      </edge>
+      <edge source="NL" target="MZ" id="251" weight="156">
+        <attvalues>
+          <attvalue for="0" value="156" />
+          <attvalue for="1" value="0.003744" />
+        </attvalues>
+      </edge>
+      <edge source="NL" target="NG" id="252" weight="29">
+        <attvalues>
+          <attvalue for="0" value="29" />
+          <attvalue for="1" value="0.000696" />
+        </attvalues>
+      </edge>
+      <edge source="NL" target="RW" id="253" weight="5859">
+        <attvalues>
+          <attvalue for="0" value="5859" />
+          <attvalue for="1" value="0.14061600000000002" />
+        </attvalues>
+      </edge>
+      <edge source="NL" target="TZ" id="254" weight="2391">
+        <attvalues>
+          <attvalue for="0" value="2391" />
+          <attvalue for="1" value="0.057384000000000004" />
+        </attvalues>
+      </edge>
+      <edge source="NL" target="UG" id="255" weight="136">
+        <attvalues>
+          <attvalue for="0" value="136" />
+          <attvalue for="1" value="0.003264" />
+        </attvalues>
+      </edge>
+      <edge source="NL" target="ZA" id="256" weight="249">
+        <attvalues>
+          <attvalue for="0" value="249" />
+          <attvalue for="1" value="0.0059759999999999995" />
+        </attvalues>
+      </edge>
+      <edge source="PL" target="CM" id="257" weight="15">
+        <attvalues>
+          <attvalue for="0" value="15" />
+          <attvalue for="1" value="0.00036" />
+        </attvalues>
+      </edge>
+      <edge source="PL" target="GH" id="258" weight="242">
+        <attvalues>
+          <attvalue for="0" value="242" />
+          <attvalue for="1" value="0.005808000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="RU" target="KE" id="259" weight="2265">
+        <attvalues>
+          <attvalue for="0" value="2265" />
+          <attvalue for="1" value="0.05436" />
+        </attvalues>
+      </edge>
+      <edge source="SA" target="UG" id="260" weight="572">
+        <attvalues>
+          <attvalue for="0" value="572" />
+          <attvalue for="1" value="0.013728" />
+        </attvalues>
+      </edge>
+      <edge source="SG" target="CD" id="261" weight="12">
+        <attvalues>
+          <attvalue for="0" value="12" />
+          <attvalue for="1" value="0.000288" />
+        </attvalues>
+      </edge>
+      <edge source="SG" target="GH" id="262" weight="13414">
+        <attvalues>
+          <attvalue for="0" value="13414" />
+          <attvalue for="1" value="0.321936" />
+        </attvalues>
+      </edge>
+      <edge source="SG" target="MZ" id="263" weight="21046">
+        <attvalues>
+          <attvalue for="0" value="21046" />
+          <attvalue for="1" value="0.505104" />
+        </attvalues>
+      </edge>
+      <edge source="SG" target="RW" id="264" weight="620">
+        <attvalues>
+          <attvalue for="0" value="620" />
+          <attvalue for="1" value="0.014879999999999999" />
+        </attvalues>
+      </edge>
+      <edge source="SG" target="TZ" id="265" weight="19">
+        <attvalues>
+          <attvalue for="0" value="19" />
+          <attvalue for="1" value="0.000456" />
+        </attvalues>
+      </edge>
+      <edge source="SL" target="SL" id="266" weight="34">
+        <attvalues>
+          <attvalue for="0" value="34" />
+          <attvalue for="1" value="0.000816" />
+        </attvalues>
+      </edge>
+      <edge source="SN" target="GH" id="267" weight="422">
+        <attvalues>
+          <attvalue for="0" value="422" />
+          <attvalue for="1" value="0.010128000000000002" />
+        </attvalues>
+      </edge>
+      <edge source="TH" target="BD" id="268" weight="8">
+        <attvalues>
+          <attvalue for="0" value="8" />
+          <attvalue for="1" value="0.000192" />
+        </attvalues>
+      </edge>
+      <edge source="TH" target="CD" id="269" weight="33">
+        <attvalues>
+          <attvalue for="0" value="33" />
+          <attvalue for="1" value="0.0007920000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="TH" target="GB" id="270" weight="56">
+        <attvalues>
+          <attvalue for="0" value="56" />
+          <attvalue for="1" value="0.0013440000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="TH" target="GH" id="271" weight="180">
+        <attvalues>
+          <attvalue for="0" value="180" />
+          <attvalue for="1" value="0.00432" />
+        </attvalues>
+      </edge>
+      <edge source="TH" target="TZ" id="272" weight="49">
+        <attvalues>
+          <attvalue for="0" value="49" />
+          <attvalue for="1" value="0.001176" />
+        </attvalues>
+      </edge>
+      <edge source="TR" target="CD" id="273" weight="77">
+        <attvalues>
+          <attvalue for="0" value="77" />
+          <attvalue for="1" value="0.001848" />
+        </attvalues>
+      </edge>
+      <edge source="TR" target="GH" id="274" weight="4694">
+        <attvalues>
+          <attvalue for="0" value="4694" />
+          <attvalue for="1" value="0.112656" />
+        </attvalues>
+      </edge>
+      <edge source="TR" target="KE" id="275" weight="731">
+        <attvalues>
+          <attvalue for="0" value="731" />
+          <attvalue for="1" value="0.017544" />
+        </attvalues>
+      </edge>
+      <edge source="TR" target="MZ" id="276" weight="675">
+        <attvalues>
+          <attvalue for="0" value="675" />
+          <attvalue for="1" value="0.0162" />
+        </attvalues>
+      </edge>
+      <edge source="TR" target="TZ" id="277" weight="68">
+        <attvalues>
+          <attvalue for="0" value="68" />
+          <attvalue for="1" value="0.001632" />
+        </attvalues>
+      </edge>
+      <edge source="UA" target="MZ" id="278" weight="116">
+        <attvalues>
+          <attvalue for="0" value="116" />
+          <attvalue for="1" value="0.002784" />
+        </attvalues>
+      </edge>
+      <edge source="UA" target="RW" id="279" weight="1369">
+        <attvalues>
+          <attvalue for="0" value="1369" />
+          <attvalue for="1" value="0.032856" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="AO" id="280" weight="6">
+        <attvalues>
+          <attvalue for="0" value="6" />
+          <attvalue for="1" value="0.000144" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="BE" id="281" weight="19">
+        <attvalues>
+          <attvalue for="0" value="19" />
+          <attvalue for="1" value="0.000456" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="BR" id="282" weight="32">
+        <attvalues>
+          <attvalue for="0" value="32" />
+          <attvalue for="1" value="0.000768" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="CA" id="283" weight="27422">
+        <attvalues>
+          <attvalue for="0" value="27422" />
+          <attvalue for="1" value="0.6579785" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="CD" id="284" weight="4638">
+        <attvalues>
+          <attvalue for="0" value="4638" />
+          <attvalue for="1" value="0.1111755" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="CL" id="285" weight="12">
+        <attvalues>
+          <attvalue for="0" value="12" />
+          <attvalue for="1" value="0.000288" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="CM" id="286" weight="1084">
+        <attvalues>
+          <attvalue for="0" value="1084" />
+          <attvalue for="1" value="0.0266945" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="CO" id="287" weight="101">
+        <attvalues>
+          <attvalue for="0" value="101" />
+          <attvalue for="1" value="0.002424" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="DE" id="288" weight="10">
+        <attvalues>
+          <attvalue for="0" value="10" />
+          <attvalue for="1" value="0.00024" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="EG" id="289" weight="8">
+        <attvalues>
+          <attvalue for="0" value="8" />
+          <attvalue for="1" value="0.000192" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="ES" id="290" weight="589">
+        <attvalues>
+          <attvalue for="0" value="589" />
+          <attvalue for="1" value="0.014136000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="FR" id="291" weight="96">
+        <attvalues>
+          <attvalue for="0" value="96" />
+          <attvalue for="1" value="0.002304" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="GB" id="292" weight="8939">
+        <attvalues>
+          <attvalue for="0" value="8939" />
+          <attvalue for="1" value="0.216087" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="GH" id="293" weight="34545">
+        <attvalues>
+          <attvalue for="0" value="34545" />
+          <attvalue for="1" value="0.8326709999999999" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="GM" id="294" weight="5">
+        <attvalues>
+          <attvalue for="0" value="5" />
+          <attvalue for="1" value="0.00012" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="HU" id="295" weight="14">
+        <attvalues>
+          <attvalue for="0" value="14" />
+          <attvalue for="1" value="0.00033600000000000004" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="IE" id="296" weight="12">
+        <attvalues>
+          <attvalue for="0" value="12" />
+          <attvalue for="1" value="0.000288" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="KE" id="297" weight="94561">
+        <attvalues>
+          <attvalue for="0" value="94561" />
+          <attvalue for="1" value="2.318404" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="KR" id="298" weight="60">
+        <attvalues>
+          <attvalue for="0" value="60" />
+          <attvalue for="1" value="0.00144" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="MW" id="299" weight="78562">
+        <attvalues>
+          <attvalue for="0" value="78562" />
+          <attvalue for="1" value="1.9024465000000002" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="MZ" id="300" weight="1417084">
+        <attvalues>
+          <attvalue for="0" value="1417084" />
+          <attvalue for="1" value="44.7006255" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="NG" id="301" weight="402">
+        <attvalues>
+          <attvalue for="0" value="402" />
+          <attvalue for="1" value="0.009552" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="PH" id="302" weight="12">
+        <attvalues>
+          <attvalue for="0" value="12" />
+          <attvalue for="1" value="0.000288" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="RW" id="303" weight="48186">
+        <attvalues>
+          <attvalue for="0" value="48186" />
+          <attvalue for="1" value="1.153454" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="TZ" id="304" weight="206235">
+        <attvalues>
+          <attvalue for="0" value="206235" />
+          <attvalue for="1" value="4.8957935" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="UG" id="305" weight="106032">
+        <attvalues>
+          <attvalue for="0" value="106032" />
+          <attvalue for="1" value="2.643183" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="US" id="306" weight="132">
+        <attvalues>
+          <attvalue for="0" value="132" />
+          <attvalue for="1" value="0.0031680000000000002" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="ZA" id="307" weight="4928">
+        <attvalues>
+          <attvalue for="0" value="4928" />
+          <attvalue for="1" value="0.121672" />
+        </attvalues>
+      </edge>
+      <edge source="US" target="ZM" id="308" weight="7246">
+        <attvalues>
+          <attvalue for="0" value="7246" />
+          <attvalue for="1" value="0.161388" />
+        </attvalues>
+      </edge>
+      <edge source="VN" target="MZ" id="309" weight="27">
+        <attvalues>
+          <attvalue for="0" value="27" />
+          <attvalue for="1" value="0.000648" />
+        </attvalues>
+      </edge>
+      <edge source="VN" target="RW" id="310" weight="600">
+        <attvalues>
+          <attvalue for="0" value="600" />
+          <attvalue for="1" value="0.014400000000000001" />
+        </attvalues>
+      </edge>
+      <edge source="VN" target="UG" id="311" weight="23">
+        <attvalues>
+          <attvalue for="0" value="23" />
+          <attvalue for="1" value="0.000552" />
+        </attvalues>
+      </edge>
+      <edge source="ZW" target="MW" id="312" weight="857">
+        <attvalues>
+          <attvalue for="0" value="857" />
+          <attvalue for="1" value="0.020568" />
+        </attvalues>
+      </edge>
+      <edge source="ZW" target="MZ" id="313" weight="21">
+        <attvalues>
+          <attvalue for="0" value="21" />
+          <attvalue for="1" value="0.000504" />
+        </attvalues>
+      </edge>
+      <edge source="ZW" target="ZA" id="314" weight="140">
+        <attvalues>
+          <attvalue for="0" value="140" />
+          <attvalue for="1" value="0.00336" />
+        </attvalues>
+      </edge>
+      <edge source="ZW" target="ZM" id="315" weight="1211">
+        <attvalues>
+          <attvalue for="0" value="1211" />
+          <attvalue for="1" value="0.029064" />
+        </attvalues>
+      </edge>
+    </edges>
+  </graph>
+</gexf>

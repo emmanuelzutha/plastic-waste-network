@@ -1,0 +1,2 @@
+total_records,total_bottles,total_weight_tonnes,unique_manufacturer_countries,unique_scan_countries,union_countries,missing_weight_count,missing_weight_pct,median_bottle_weight_g,duplicates_dropped
+112128,11313189,296,62,40,68,107191,95.6,24.0,False

@@ -1,0 +1,6 @@
+algorithm,mean,max,std
+Common Neighbors,1.37,16.0,1.89
+Adamic-Adar,0.41,6.11,0.61
+Preferential Attachment,35.49,810.0,62.23
+Resource Allocation,0.05,1.22,0.09
+Combined Score,2.2,31.43,3.14

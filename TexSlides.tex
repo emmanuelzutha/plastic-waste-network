@@ -1,0 +1,771 @@
+\documentclass[10pt, aspectratio=169]{beamer}
+
+% ----- Use a theme that does NOT require Fira Sans -----
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% ----- Standard packages (all work with pdfLaTeX) -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,fit,backgrounds,calc}
+\usepackage{hyperref}
+
+% ----- Define your own colours -----
+\definecolor{mzuniblue}{RGB}{0, 56, 147}
+\definecolor{mzunigold}{RGB}{255, 184, 0}
+\definecolor{plasticgreen}{RGB}{0, 150, 136}
+\definecolor{plasticyellow}{RGB}{255, 193, 7}
+\definecolor{plasticred}{RGB}{229, 57, 53}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+
+\setbeamercolor{title}{fg=mzuniblue}
+\setbeamercolor{frametitle}{fg=mzuniblue}
+\setbeamercolor{block title}{bg=mzuniblue!10, fg=mzuniblue}
+\setbeamercolor{block body}{bg=lightgray}
+\setbeamercolor{structure}{fg=mzuniblue}
+
+% ----- Useful shortcuts -----
+\newcommand{\highlight}[1]{\textcolor{mzuniblue}{\textbf{#1}}}
+\newcommand{\checkmark}{\textcolor{plasticgreen}{\ensuremath{\checkmark}}}
+\newcommand{\crossmark}{\textcolor{plasticred}{\ensuremath{\times}}}
+
+% ============================================================
+% START DOCUMENT
+% ============================================================
+\begin{document}
+	
+	% ------------------------------------------------------------
+	% SLIDE 1: TITLE
+	% ------------------------------------------------------------
+	\begin{frame}[plain]
+		\titlepage
+		\vspace{0.5cm}
+		\centering
+		\small{\today \hspace{1cm} Mzuzu, Malawi}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 2: MOTIVATION
+	% ------------------------------------------------------------
+	\begin{frame}{The Global Plastic Crisis}
+		\begin{columns}[T]
+			\column{0.55\textwidth}
+			\begin{tikzpicture}[scale=0.9]
+				\draw[mzuniblue!30, very thick] (0,0) circle (2cm);
+				\draw[mzuniblue!20, very thick] (-2,0) arc (180:0:2cm and 0.8cm);
+				\draw[mzuniblue!20, dashed] (-2,0) arc (180:360:2cm and 0.8cm);
+				\fill[plasticgreen!40] (-1.0,0.5) ellipse (0.8cm and 0.6cm);
+				\fill[plasticred!40] (0.5,0.2) ellipse (0.5cm and 0.8cm);
+				\fill[plasticgreen!40] (-0.3,-0.8) ellipse (1.0cm and 0.5cm);
+				\fill[plasticyellow!40] (0.2,0.7) ellipse (0.3cm and 0.3cm);
+				\draw[->, thick, plasticred!70] (0.8,0.8) to[out=30, in=150] (1.2,0.3);
+				\draw[->, thick, plasticred!70] (0.5,0.5) to[out=-10, in=190] (0.7,-0.2);
+				\draw[->, thick, plasticred!70] (-0.2,0.9) to[out=60, in=120] (0.3,0.5);
+				\node[fill=plasticred!15, rounded corners, font=\small] at (0,-2.5) {Waste flows: Developed $\rightarrow$ Developing};
+			\end{tikzpicture}
+			
+			\column{0.45\textwidth}
+			\begin{block}{}
+				\centering \Large{\textbf{400+}} \\ \normalsize{million tonnes/year}
+			\end{block}
+			\begin{block}{}
+				\centering \Large{\textbf{<10\%}} \\ \normalsize{recycled}
+			\end{block}
+			\begin{block}{}
+				\centering \Large{\textbf{7B}} \\ \normalsize{tonnes waste (1950--2017)}
+			\end{block}
+			\begin{block}{}
+				\centering \Large{\textbf{5 Sept 2025}} \\ \normalsize{Plastic Overshoot Day}
+			\end{block}
+		\end{columns}
+		\vspace{0.3cm}
+		\centering
+		\textcolor{mzuniblue}{\textbf{Transboundary waste trade creates environmental injustice}}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 3: RESEARCH GAP
+	% ------------------------------------------------------------
+	\begin{frame}{What We Don't Know}
+		\begin{columns}[T]
+			\column{0.45\textwidth}
+			\begin{block}{\textbf{Prior Studies}}
+				\begin{itemize}
+					\item Customs trade data only
+					\item \alert{Declared} shipments, not physical disposal
+					\item Aggregate statistics
+					\item Legal trade only
+				\end{itemize}
+			\end{block}
+			\column{0.45\textwidth}
+			\begin{block}{\textbf{This Study}}
+				\begin{itemize}
+					\item Scan-level observations
+					\item \alert{Actual} disposal locations
+					\item Network analysis
+					\item Citizen science data
+				\end{itemize}
+			\end{block}
+		\end{columns}
+		\vspace{0.3cm}
+		\begin{block}{The Critical Gap}
+			\centering
+			\Large{\textcolor{mzuniblue}{No prior study has mapped manufacturer-to-disposal pathways}}
+			\normalsize
+			\vspace{0.2cm}
+			using \textbf{citizen-science data} + \textbf{network analysis} + \textbf{link prediction}
+		\end{block}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 4: OBJECTIVES
+	% ------------------------------------------------------------
+	\begin{frame}{Research Objectives}
+		\begin{block}{\textbf{General Objective}}
+			Construct and analyze a mathematical network model of global plastic bottle waste flows
+		\end{block}
+		\vspace{0.3cm}
+		\textbf{Specific Objectives}
+		\begin{enumerate}
+			\item \textbf{Map the network} --- Build directed, weighted graph; compute centrality measures
+			\item \textbf{Detect communities} --- Identify regional waste-trading blocs using Louvain
+			\item \textbf{Model drivers} --- Test GDP, distance, borders with gravity model
+			\item \textbf{Predict pathways} --- Forecast new waste routes using link prediction
+		\end{enumerate}
+		\vspace{0.2cm}
+		\centering
+		\textcolor{mzuniblue}{\textbf{Focus:}} \textit{Malawi's role in regional waste trade}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 5: METHODOLOGY
+	% ------------------------------------------------------------
+	\begin{frame}{Methodology Overview}
+		\begin{tikzpicture}[
+			node distance=0.8cm,
+			block/.style={rectangle, draw=mzuniblue, fill=mzuniblue!8, rounded corners,
+				minimum width=2.5cm, minimum height=0.8cm, align=center, font=\small},
+			arrow/.style={->, >=stealth, thick, mzuniblue}
+			]
+			\node[block] (data) {Wastebase Data \\ \tiny{112,223 records}};
+			\node[block, right=of data] (clean) {Data Cleaning \\ \tiny{112,128 records}};
+			\node[block, right=of clean] (network) {Network Construction \\ \tiny{68 nodes, 316 edges}};
+			\node[block, below=of network] (analysis) {Network Analysis \\ \tiny{Centrality, Communities}};
+			\node[block, left=of analysis] (gravity) {Gravity Model \\ \tiny{OLS, HC3 robust}};
+			\node[block, left=of gravity] (predict) {Link Prediction \\ \tiny{4 algorithms}};
+			\draw[arrow] (data) -- (clean);
+			\draw[arrow] (clean) -- (network);
+			\draw[arrow] (network) -- (analysis);
+			\draw[arrow] (analysis) -- (gravity);
+			\draw[arrow] (gravity) -- (predict);
+			\draw[arrow, dashed] (predict.north) to[out=90, in=180] (analysis.north);
+			\node[font=\footnotesize, text=mzuniblue, below=0.2cm of predict.south] {
+				Python 3.11+ \quad NetworkX \quad statsmodels
+			};
+		\end{tikzpicture}
+		\vspace{0.3cm}
+		\centering
+		\textbf{Key Tools:} pandas, networkx, python-louvain, matplotlib, scipy, statsmodels
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 6: DATA
+	% ------------------------------------------------------------
+	\begin{frame}{Data: Wastebase Citizen Science}
+		\begin{columns}[T]
+			\column{0.5\textwidth}
+			\begin{block}{\textbf{Data Collection}}
+				\begin{itemize}
+					\item Volunteers scan barcodes
+					\item Manufacturer country $\rightarrow$ Scan country
+					\item Brand, weight, count
+					\item March 2021 -- March 2025
+				\end{itemize}
+			\end{block}
+			\begin{block}{\textbf{Dataset Summary}}
+				\begin{tabular}{lr}
+					\toprule
+					\textbf{Metric} & \textbf{Value} \\
+					\midrule
+					Raw records & 112,223 \\
+					Cleaned records & \textbf{112,128} \\
+					Total bottles & \textbf{11.3M} \\
+					Total weight & \textbf{296 tonnes} \\
+					\bottomrule
+				\end{tabular}
+			\end{block}
+			\column{0.4\textwidth}
+			\begin{block}{\textbf{Key Challenge}}
+				\centering
+				\textbf{95.6\%} missing bottle weight \\
+				\vspace{0.2cm}
+				\checkmark\ \textit{Imputed with median: 24.00g}
+			\end{block}
+			\vspace{0.3cm}
+			\begin{block}{\textbf{Note}}
+				Citizen science = \alert{observed} pathways, not complete census
+			\end{block}
+		\end{columns}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 7: NETWORK STRUCTURE
+	% ------------------------------------------------------------
+	\begin{frame}{Network Structure}
+		\begin{columns}[T]
+			\column{0.5\textwidth}
+			\begin{tikzpicture}[scale=0.7]
+				\foreach \i in {0,1,...,6} {
+					\pgfmathsetmacro{\angle}{360/7 * \i}
+					\pgfmathsetmacro{\x}{3*cos(\angle)}
+					\pgfmathsetmacro{\y}{3*sin(\angle)}
+					\filldraw[mzuniblue] (\x,\y) circle (0.15cm);
+					\node at (\x*1.15,\y*1.15) {\tiny Node};
+				}
+				\filldraw[plasticred] (0,0) circle (0.2cm);
+				\node at (0,-0.5) {\tiny Hub};
+				\foreach \i in {0,1,...,6} {
+					\pgfmathsetmacro{\angle}{360/7 * \i}
+					\pgfmathsetmacro{\x}{3*cos(\angle)}
+					\pgfmathsetmacro{\y}{3*sin(\angle)}
+					\draw[thin, gray] (0,0) -- (\x,\y);
+				}
+				\node at (0,-2.2) {\footnotesize \textcolor{plasticred}{$\bullet$} Hub $\leftrightarrow$ \textcolor{mzuniblue}{$\bullet$} Node};
+			\end{tikzpicture}
+			\column{0.45\textwidth}
+			\begin{block}{Network Summary}
+				\begin{tabular}{lr}
+					\toprule
+					\textbf{Property} & \textbf{Value} \\
+					\midrule
+					Nodes (countries) & 68 \\
+					Edges (pathways) & 316 \\
+					Density & 0.069 (6.9\%) \\
+					Avg. degree & 9.29 \\
+					Reciprocity & 0.1835 \\
+					Components & 3 \\
+					\bottomrule
+				\end{tabular}
+			\end{block}
+			\vspace{0.2cm}
+			\begin{block}{Components}
+				\begin{itemize}
+					\item Giant: 66 countries
+					\item Isolated: Algeria, Sierra Leone (domestic-only)
+				\end{itemize}
+			\end{block}
+		\end{columns}
+		\vspace{0.2cm}
+		\centering
+		\textcolor{mzuniblue}{\textbf{Sparse, hub-dominated network typical of global trade}}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 8: CENTRALITY
+	% ------------------------------------------------------------
+	\begin{frame}{Top Exporters \& Importers}
+		\begin{columns}[T]
+			\column{0.48\textwidth}
+			\begin{block}{\textbf{Top Exporters (Manufacturers)}}
+				\begin{tabular}{lrr}
+					\toprule
+					\textbf{Rank} & \textbf{Country} & \textbf{Bottles} \\
+					\midrule
+					1 & Mozambique & 5,826,413 \\
+					2 & USA & 2,040,972 \\
+					3 & Tanzania & 1,608,712 \\
+					4 & DRC & 298,329 \\
+					5 & Malawi & 257,320 \\
+					\bottomrule
+				\end{tabular}
+			\end{block}
+			\begin{block}{\textbf{Sink Diversity (Betweenness)}}
+				\begin{enumerate}
+					\item USA (0.334)
+					\item Switzerland (0.282)
+					\item Mozambique (0.261)
+				\end{enumerate}
+			\end{block}
+			\column{0.48\textwidth}
+			\begin{block}{\textbf{Top Importers (Destinations)}}
+				\begin{tabular}{lrr}
+					\toprule
+					\textbf{Rank} & \textbf{Country} & \textbf{Bottles} \\
+					\midrule
+					1 & Mozambique & 7,458,222 \\
+					2 & Tanzania & 1,465,021 \\
+					\textcolor{mzuniblue}{\textbf{3}} & \textbf{Malawi} & \textbf{577,505} \\
+					4 & Rwanda & 462,245 \\
+					5 & Kenya & 355,641 \\
+					\bottomrule
+				\end{tabular}
+			\end{block}
+			\begin{block}{\textbf{PageRank}}
+				\begin{enumerate}
+					\item Mozambique
+					\item Ghana
+					\item Rwanda
+					\item Malawi
+				\end{enumerate}
+			\end{block}
+		\end{columns}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 9: COMMUNITIES
+	% ------------------------------------------------------------
+	\begin{frame}{Waste-Trading Communities}
+		\begin{columns}[T]
+			\column{0.4\textwidth}
+			\begin{block}{Louvain Communities (8)}
+				\begin{enumerate}
+					\item \textcolor{plasticgreen}{Community 5} \quad \textbf{7.33M bottles}
+					\begin{itemize}\item \tiny{Mozambique, USA, South Africa}\end{itemize}
+					\item \textcolor{mzuniblue}{Community 1} \quad \textbf{0.38M bottles}
+					\begin{itemize}\item \tiny{Malawi, Belgium, Germany, Denmark, Zambia}\end{itemize}
+					\item Community 7 \quad 1.56M bottles
+					\begin{itemize}\item \tiny{Tanzania, Rwanda, Netherlands}\end{itemize}
+					\item \textcolor{plasticred}{Community 6} \quad 0.39M bottles
+					\begin{itemize}\item \tiny{Ghana, UK, Canada, 27 others}\end{itemize}
+				\end{enumerate}
+			\end{block}
+			\column{0.55\textwidth}
+			\begin{tikzpicture}[scale=0.6]
+				\foreach \i in {0,1,2,3,4} {
+					\pgfmathsetmacro{\angle}{360/5 * \i}
+					\pgfmathsetmacro{\x}{3*cos(\angle)}
+					\pgfmathsetmacro{\y}{3*sin(\angle)}
+					\filldraw[plasticgreen!60] (\x,\y) circle (0.2cm);
+				}
+				\filldraw[plasticgreen!80] (0,0) circle (0.3cm);
+				\node at (0,0) {\tiny MZ};
+				\foreach \i in {0,1,2,3} {
+					\pgfmathsetmacro{\angle}{360/4 * \i + 20}
+					\pgfmathsetmacro{\x}{1.5*cos(\angle) + 3.5}
+					\pgfmathsetmacro{\y}{1.5*sin(\angle) - 2}
+					\filldraw[mzuniblue!60] (\x,\y) circle (0.15cm);
+				}
+				\filldraw[mzuniblue!80] (3.5,-2) circle (0.2cm);
+				\node at (3.5,-2) {\tiny MW};
+				\draw[thin, plasticgreen!50] (0,0) -- (3,0);
+				\draw[thin, mzuniblue!50] (3.5,-2) -- (4.5,-1.5);
+				\node at (0,-3.2) {\footnotesize\textcolor{plasticgreen}{$\bullet$} Community 5};
+				\node at (3.5,-3.7) {\footnotesize\textcolor{mzuniblue}{$\bullet$} Community 1 (Malawi)};
+			\end{tikzpicture}
+		\end{columns}
+		\vspace{0.2cm}
+		\centering
+		\textcolor{mzuniblue}{\textbf{Malawi grouped with European countries, not regional neighbors}}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 10: TEMPORAL
+	% ------------------------------------------------------------
+	\begin{frame}{Network Growth 2021--2025}
+		\begin{columns}[T]
+			\column{0.55\textwidth}
+			\begin{tikzpicture}[scale=0.8]
+				\begin{scope}
+					\draw[mzuniblue!80, fill=mzuniblue!30] (0,0) rectangle (0.8,0.33);
+					\draw[mzuniblue!80, fill=mzuniblue!30] (1.2,0) rectangle (2.0,2.12);
+					\draw[mzuniblue!80, fill=mzuniblue!30] (2.4,0) rectangle (3.2,3.31);
+					\draw[mzuniblue!80, fill=mzuniblue!30] (3.6,0) rectangle (4.4,4.24);
+					\draw[plasticgreen!80, fill=plasticgreen!30] (4.8,0) rectangle (5.6,1.31);
+					\node at (0.4,-0.3) {2021};
+					\node at (1.6,-0.3) {2022};
+					\node at (2.8,-0.3) {2023};
+					\node at (4.0,-0.3) {2024};
+					\node at (5.2,-0.3) {2025*};
+					\node at (5.2,1.5) {\small *partial};
+					\node at (-0.3,0) {0};
+					\node at (-0.3,1) {1M};
+					\node at (-0.3,2) {2M};
+					\node at (-0.3,3) {3M};
+					\node at (-0.3,4) {4M};
+					\draw[->] (-0.1,0) -- (-0.1,4.5);
+					\draw (0,0) -- (6,0);
+				\end{scope}
+			\end{tikzpicture}
+			\column{0.4\textwidth}
+			\begin{block}{Growth Summary}
+				\begin{tabular}{lrrrr}
+					\toprule
+					\textbf{Year} & \textbf{Rec.} & \textbf{Bottles} & \textbf{Nodes} & \textbf{Edges} \\
+					\midrule
+					2021 & 6,284 & 0.33M & 33 & 81 \\
+					2022 & 20,113 & 2.12M & 45 & 157 \\
+					2023 & 30,563 & 3.31M & 55 & 213 \\
+					2024 & 42,523 & 4.24M & 67 & 305 \\
+					2025* & 12,645 & 1.31M & 68 & 305 \\
+					\bottomrule
+				\end{tabular}
+			\end{block}
+			\vspace{0.2cm}
+			\begin{block}{\textbf{Key Trend}}
+				\centering
+				\textbf{13$\times$ growth} (2021$\rightarrow$2024) \\
+				\textcolor{mzuniblue}{Network complexity nearly doubled}
+			\end{block}
+		\end{columns}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 11: MALAWI
+	% ------------------------------------------------------------
+	\begin{frame}{Malawi: 3rd Largest Importer}
+		\begin{columns}[T]
+			\column{0.45\textwidth}
+			\begin{tikzpicture}[scale=0.7]
+				\fill[plasticgreen!60] (0,0) -- (0:2) arc (0:160:2) -- cycle;
+				\fill[plasticyellow!60] (0,0) -- (160:2) arc (160:230:2) -- cycle;
+				\fill[plasticred!60] (0,0) -- (230:2) arc (230:280:2) -- cycle;
+				\fill[mzuniblue!60] (0,0) -- (280:2) arc (280:315:2) -- cycle;
+				\fill[gray!50] (0,0) -- (315:2) arc (315:360:2) -- cycle;
+				\node at (30:1.3) {\tiny 44.5\%};
+				\node at (195:1.3) {\tiny 19.6\%};
+				\node at (255:1.3) {\tiny 13.6\%};
+				\node at (297:1.3) {\tiny 11.0\%};
+				\node at (337:1.3) {\tiny 11.3\%};
+				\node at (30:2.5) {Domestic};
+				\node at (195:2.5) {Tanzania};
+				\node at (255:2.5) {USA};
+				\node at (297:2.5) {Zambia};
+				\node at (337:2.5) {Other};
+			\end{tikzpicture}
+			\column{0.5\textwidth}
+			\begin{block}{\textbf{Malawi's Waste Sources}}
+				\begin{tabular}{lr}
+					\toprule
+					\textbf{Source} & \textbf{\%} \\
+					\midrule
+					\textcolor{plasticgreen}{Domestic} & \textbf{44.5} \\
+					Tanzania & 19.6 \\
+					USA & 13.6 \\
+					Zambia & 11.0 \\
+					Belgium & 3.8 \\
+					Other & 7.5 \\
+					\bottomrule
+				\end{tabular}
+			\end{block}
+			\vspace{0.2cm}
+			\begin{block}{\textbf{Key Insights}}
+				\begin{itemize}
+					\item \textbf{577,505} bottles imported
+					\item \alert{Domestic waste = largest source}
+					\item \alert{Not just an import problem}
+					\item Immediate policy implication
+				\end{itemize}
+			\end{block}
+		\end{columns}
+		\vspace{0.2cm}
+		\centering
+		\textcolor{mzuniblue}{\textbf{Malawi's waste burden is driven by domestic consumption and imports}}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 12: GRAVITY MODEL
+	% ------------------------------------------------------------
+	\begin{frame}{What Drives Waste Flows?}
+		\begin{columns}[T]
+			\column{0.45\textwidth}
+			\begin{block}{\textbf{Strong Predictors}}
+				\begin{tabular}{lcc}
+					\toprule
+					\textbf{Variable} & \textbf{Effect} & \textbf{p-value} \\
+					\midrule
+					Importer GDP (poorer) & $\downarrow$ Large & $<$0.001 \\
+					Shared border & $\uparrow$ 8$\times$ & $<$0.001 \\
+					Domestic flow & $\uparrow$ 65$\times$ & $<$0.001 \\
+					\bottomrule
+				\end{tabular}
+			\end{block}
+			\begin{block}{\textbf{Weak/No Effect}}
+				\begin{tabular}{lcc}
+					\toprule
+					\textbf{Variable} & \textbf{Effect} & \textbf{p-value} \\
+					\midrule
+					Exporter GDP & $\uparrow$ Weak & 0.050 \\
+					Distance & -- None & 0.469 \\
+					Colonial ties & -- None & 0.191 \\
+					\bottomrule
+				\end{tabular}
+			\end{block}
+			\column{0.45\textwidth}
+			\begin{block}{\textbf{Model Fit}}
+				\begin{tabular}{lr}
+					\toprule
+					\textbf{Statistic} & \textbf{Value} \\
+					\midrule
+					R$^2$ & 0.190 \\
+					Adjusted R$^2$ & 0.174 \\
+					F-statistic & 12.05 \\
+					Observations & 316 \\
+					\bottomrule
+				\end{tabular}
+			\end{block}
+			\vspace{0.2cm}
+			\begin{block}{\textbf{Bottom Line}}
+				\centering
+				\textcolor{plasticred}{\textbf{Poorer countries}} receive more waste \\
+				\textcolor{mzuniblue}{\textbf{Borders matter more than distance}}
+			\end{block}
+		\end{columns}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 13: LINK PREDICTION
+	% ------------------------------------------------------------
+	\begin{frame}{Forecasting New Waste Pathways}
+		\begin{columns}[T]
+			\column{0.45\textwidth}
+			\begin{block}{\textbf{Top Predicted Pathways}}
+				\begin{tabular}{rll}
+					\toprule
+					\textbf{Rank} & \textbf{Predicted Flow} & \textbf{Score} \\
+					\midrule
+					1 & Ghana $\rightarrow$ Rwanda & 31.43 \\
+					2 & Ghana $\rightarrow$ Uganda & 29.09 \\
+					3 & Switzerland $\rightarrow$ USA & 26.00 \\
+					\textcolor{mzuniblue}{\textbf{4}} & \textbf{Kenya $\rightarrow$ Malawi} & \textbf{24.63} \\
+					5 & DRC $\rightarrow$ South Africa & 24.56 \\
+					\bottomrule
+				\end{tabular}
+			\end{block}
+			\vspace{0.2cm}
+			\begin{block}{\textbf{Concern}}
+				\centering
+				\textcolor{plasticred}{\textbf{Kenya $\rightarrow$ Malawi}} \\
+				is the top unobserved pathway \\
+				\vspace{0.2cm}
+				\small{Malawi already imports 577,505 bottles}
+			\end{block}
+			\column{0.5\textwidth}
+			\begin{block}{\textbf{Validation}}
+				\begin{itemize}
+					\item \textbf{Training:} 2021--2024
+					\item \textbf{Test:} 2025 (partial)
+					\item 6 new pathways observed
+					\item Only 5 were predictable
+					\item \textcolor{orange}{0.00 precision/recall}
+					\item \textit{...but only 3 months of data}
+				\end{itemize}
+			\end{block}
+			\vspace{0.2cm}
+			\begin{block}{\textbf{Note}}
+				\centering
+				\small{Short validation window = inconclusive, not rejection}
+			\end{block}
+		\end{columns}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 14: CONTRIBUTIONS
+	% ------------------------------------------------------------
+	\begin{frame}{What This Research Contributes}
+		\begin{columns}[T]
+			\column{0.48\textwidth}
+			\begin{block}{\textbf{Scientific}}
+				\begin{itemize}
+					\item \textbf{First} manufacturer-to-disposal network using scan data
+					\item Novel reinterpretation: \textbf{betweenness as sink diversity}
+					\item Integrated \textbf{4 methods}: graph theory, gravity model, temporal analysis, link prediction
+					\item Network topology + statistical modeling
+				\end{itemize}
+			\end{block}
+			\begin{block}{\textbf{Empirical}}
+				\begin{itemize}
+					\item Global-scale network from citizen science
+					\item 68 countries, 316 pathways
+					\item Observed \textbf{11.3M bottles}
+					\item Malawi-specific evidence
+				\end{itemize}
+			\end{block}
+			\column{0.48\textwidth}
+			\begin{block}{\textbf{Policy}}
+				\begin{itemize}
+					\item Supports \textbf{Basel Convention} enforcement
+					\item Informs \textbf{Global Plastics Treaty}
+					\item Evidence for \textbf{EPR} implementation
+					\item Identifies \textbf{waste hotspots}
+				\end{itemize}
+			\end{block}
+			\begin{block}{\textbf{Societal}}
+				\begin{itemize}
+					\item Supports \textbf{SDG 12} (Responsible Consumption)
+					\item Supports \textbf{SDG 14} (Life Below Water)
+					\item Environmental justice for vulnerable countries
+					\item Malawi focus
+				\end{itemize}
+			\end{block}
+		\end{columns}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 15: CONCLUSIONS
+	% ------------------------------------------------------------
+	\begin{frame}{Key Conclusions}
+		\begin{enumerate}
+			\item \textbf{Network Structure}
+			\begin{itemize}
+				\item 68 countries, 316 pathways, 11.3M bottles
+				\item Sparse, hub-dominated, not fully connected
+			\end{itemize}
+			\item \textbf{Major Players}
+			\begin{itemize}
+				\item \textcolor{plasticgreen}{Mozambique, USA, Tanzania} = top exporters
+				\item \textcolor{plasticred}{Mozambique, Tanzania, Malawi} = top importers
+			\end{itemize}
+			\item \textbf{Malawi's Burden}
+			\begin{itemize}
+				\item 3rd largest importer (577,505 bottles)
+				\item \alert{Domestic waste = 44.5\%} (not just imports)
+			\end{itemize}
+			\item \textbf{Drivers of Flows}
+			\begin{itemize}
+				\item \textcolor{plasticred}{Poorer importers receive more waste}
+				\item \textcolor{mzuniblue}{Borders matter; distance does not}
+			\end{itemize}
+			\item \textbf{Future Risk}
+			\begin{itemize}
+				\item \textcolor{plasticred}{\textbf{Kenya $\rightarrow$ Malawi}} predicted new pathway
+			\end{itemize}
+		\end{enumerate}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 16: RECOMMENDATIONS
+	% ------------------------------------------------------------
+	\begin{frame}{Policy Recommendations}
+		\begin{columns}[T]
+			\column{0.3\textwidth}
+			\begin{block}{\textbf{Malawi}}
+				\begin{itemize}
+					\item Strengthen \textbf{domestic} waste management
+					\item Monitor Kenya $\rightarrow$ Malawi
+					\item Enforce Basel Convention
+				\end{itemize}
+			\end{block}
+			\column{0.3\textwidth}
+			\begin{block}{\textbf{East African Community}}
+				\begin{itemize}
+					\item Regional waste protocols
+					\item Harmonized standards
+					\item Monitoring system
+				\end{itemize}
+			\end{block}
+			\column{0.3\textwidth}
+			\begin{block}{\textbf{International}}
+				\begin{itemize}
+					\item Strengthen Basel Convention
+					\item Target importer-side capacity
+					\item Support Global Plastics Treaty
+				\end{itemize}
+			\end{block}
+		\end{columns}
+		\vspace{0.3cm}
+		\begin{block}{\textbf{For Researchers}}
+			\begin{itemize}
+				\item Cross-validate with customs data
+				\item Estimate informal-sector flows
+				\item Re-validate link prediction with longer window
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% SLIDE 17: THANK YOU
+	% ------------------------------------------------------------
+	\begin{frame}[plain]
+		\centering
+		\vspace{1cm}
+		{\Huge \textcolor{mzuniblue}{\textbf{Thank You}}}
+		\vspace{0.5cm}
+		
+		\begin{minipage}{0.7\textwidth}
+			\centering
+			\textbf{Emmanuel Zutha} \\
+			\small{BSMAT3021}
+			\vspace{0.3cm}
+			\textbf{Supervisor:} Dr. Augustine Musukwa
+			\vspace{0.3cm}
+			Department of Mathematics and Statistics \\
+			Mzuzu University
+			\vspace{0.3cm}
+			\href{mailto:e.zutha@mzuni.ac.mw}{e.zutha@mzuni.ac.mw} \\
+			\href{https://github.com/emmanuelzutha/plastic-waste-network-analysis}{github.com/emmanuelzutha/plastic-waste-network-analysis}
+		\end{minipage}
+		
+		\vspace{0.5cm}
+		\begin{minipage}{0.8\textwidth}
+			\centering
+			\small{\textit{``May this work contribute to a cleaner, healthier environment for generations to come."}}
+		\end{minipage}
+		
+		\vspace{0.3cm}
+		\begin{tikzpicture}
+			\draw[mzuniblue!30, very thick] (0,0) -- (6,0);
+		\end{tikzpicture}
+		\vspace{0.2cm}
+		\small{\today \hspace{1cm} Mzuzu, Malawi}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% BACKUP SLIDES
+	% ------------------------------------------------------------
+	\begin{frame}[plain, noframenumbering]{Limitations \& Future Research}
+		\begin{columns}[T]
+			\column{0.45\textwidth}
+			\begin{block}{\textbf{Limitations}}
+				\begin{itemize}
+					\item Citizen science = observed, not census
+					\item 95.6\% missing weights (imputed)
+					\item 2025 = only 3 months
+					\item Scan $\neq$ final disposal
+					\item Observational (no causal claims)
+					\item Informal sector invisible
+				\end{itemize}
+			\end{block}
+			\column{0.45\textwidth}
+			\begin{block}{\textbf{Future Research}}
+				\begin{itemize}
+					\item Cross-validate with customs data
+					\item Estimate informal flows
+					\item Evaluate Basel Convention impact
+					\item Link pathways to pollution
+					\item Re-validate with full 2025 data
+				\end{itemize}
+			\end{block}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}[plain, noframenumbering]{Key References}
+		\small
+		\begin{tabular}{p{3.5cm}p{7cm}}
+			\toprule
+			\textbf{Topic} & \textbf{Reference} \\
+			\midrule
+			Global Plastic Waste Trade Network & Wang et al. (2020), \textit{Resour. Conserv. Recycl.} \\
+			Post-China Ban Evolution & Liu et al. (2022), \textit{J. Cleaner Prod.} \\
+			China Ban Effects & Demir (2025), \textit{J. Environ. Econ. Manage.} \\
+			East African Context & Manzi et al. (2025), \textit{J. Hazard. Mater. Adv.} \\
+			Citizen Science Validation & Taylor et al. (2026), \textit{Mar. Pollut. Bull.} \\
+			Network Methods & Blondel et al. (2008), \textit{J. Stat. Mech.} \\
+			Gravity Model & Anderson (2010), \textit{Annu. Rev. Econ.} \\
+			Data Source & Wastebase / Unwaste.io Ltd, Kaggle (2025) \\
+			\bottomrule
+		\end{tabular}
+		\vspace{0.3cm}
+		\centering
+		\small{Full reference list (44 sources) available in dissertation}
+	\end{frame}
+	
+	% ============================================================
+	% END
+	% ============================================================
+\end{document}

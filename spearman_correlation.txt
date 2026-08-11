@@ -1,0 +1,4 @@
+Spearman rank correlation of exporter rankings, 2021 vs 2025
+n = 33 countries present in both years
+rho = 0.5982
+p-value = 0.0002
